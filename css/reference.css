@@ -40,13 +40,21 @@ h1, h2, h3, blockquote { font-family: var(--font-display); font-optical-sizing: 
 /* Professional About section */
 .manifesto { background: #f7f8f6; }
 .about-heading { max-width: 860px; margin-bottom: clamp(44px, 6vw, 76px); }
+.about-heading__eyebrow {
+  margin-bottom: 12px;
+  color: var(--teal);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
 .about-grid {
   display: grid;
-  grid-template-columns: minmax(280px, .72fr) minmax(360px, 1.28fr);
+  grid-template-columns: minmax(280px, .68fr) minmax(360px, 1.32fr);
   gap: clamp(44px, 7vw, 100px);
   align-items: start;
 }
-.about-portrait { width: min(100%, 420px); }
+.about-portrait { width: min(100%, 430px); position: sticky; top: 110px; }
 .about-portrait__frame {
   aspect-ratio: 4 / 5;
   overflow: hidden;
@@ -67,29 +75,20 @@ h1, h2, h3, blockquote { font-family: var(--font-display); font-optical-sizing: 
 }
 .about-portrait figcaption span { color: var(--navy); font-size: 13px; font-weight: 800; }
 .about-portrait figcaption small { color: var(--muted); font-size: 11px; }
-.about-kicker {
-  margin-bottom: 10px;
-  color: var(--teal);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: .16em;
-  text-transform: uppercase;
+.about-lead {
+  max-width: 700px;
+  color: var(--navy);
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: -.02em;
 }
-.about-story > p:not(.about-kicker) { max-width: 720px; }
 .about-full-bio {
   margin-top: 24px;
-  border-top: 1px solid var(--line);
   padding-top: 22px;
 }
-.about-full-bio__label {
-  margin-bottom: 12px;
-  color: var(--teal);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-}
-.about-full-bio > p:not(.about-full-bio__label) { margin-top: 14px; }
+.about-full-bio > p { margin-top: 14px; }
+.about-full-bio > .about-lead { margin-top: 0; }
 .about-facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -108,7 +107,7 @@ h1, h2, h3, blockquote { font-family: var(--font-display); font-optical-sizing: 
   text-transform: uppercase;
 }
 .about-facts dd { margin: 0; color: var(--navy); font-size: 14px; font-weight: 800; }
-.about-actions { display: flex; flex-wrap: wrap; gap: 22px; }
+.about-actions { display: flex; flex-wrap: wrap; gap: 22px 34px; }
 .about-actions p {
   flex-basis: 100%;
   margin: 24px 0 -10px;
@@ -117,14 +116,18 @@ h1, h2, h3, blockquote { font-family: var(--font-display); font-optical-sizing: 
   line-height: 1.6;
 }
 .about-actions .text-link { margin-top: 24px; }
+.text-link--quiet { color: var(--muted); }
+.about-journey {
+  display: grid;
+  margin-top: clamp(64px, 8vw, 110px);
+}
 .about-path {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-top: clamp(50px, 7vw, 86px);
   border-top: 1px solid var(--line);
   border-left: 1px solid var(--line);
 }
-.about-path div {
+.about-path article {
   min-height: 190px;
   padding: 26px;
   border-right: 1px solid var(--line);
@@ -137,13 +140,14 @@ h1, h2, h3, blockquote { font-family: var(--font-display); font-optical-sizing: 
 @media (max-width: 760px) {
   .about-grid { grid-template-columns: 1fr; gap: 36px; }
   .about-heading { margin-bottom: 38px; }
-  .about-portrait { width: min(100%, 340px); }
+  .about-portrait { width: min(100%, 340px); position: relative; top: auto; }
   .about-facts { grid-template-columns: 1fr; }
   .about-facts div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
   .about-actions { display: grid; gap: 4px; }
   .about-actions .text-link { width: fit-content; }
+  .about-journey { grid-template-columns: 1fr; margin-top: 54px; }
   .about-path { grid-template-columns: 1fr; }
-  .about-path div { min-height: 150px; }
+  .about-path article { min-height: 150px; }
   .about-path span { margin-bottom: 24px; }
 }
 
@@ -1142,12 +1146,11 @@ body { padding-top: 78px; }
     transform: none;
     transition: opacity .55s ease;
   }
-  .portrait__slide:first-child {
+  .portrait__slide--portrait {
     object-fit: contain;
     object-position: 50% 30%;
     background: #06172d;
-    transform: scale(1.08);
-    transform-origin: 50% 30%;
+    transform: none;
   }
   .portrait__slide:nth-child(2) {
     object-position: 40% 38%;
@@ -1155,16 +1158,10 @@ body { padding-top: 78px; }
   .portrait__slide:nth-child(3) {
     object-position: 42% 32%;
   }
-  .portrait__slide:nth-child(4) {
-    object-position: 50% 18%;
-  }
   .portrait__slide.is-active {
     z-index: 1;
     opacity: 1;
     transform: scale(1);
-  }
-  .portrait__slide:first-child.is-active {
-    transform: scale(1.08);
   }
   .portrait__mobile-slideshow::after {
     content: "";
