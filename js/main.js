@@ -90,6 +90,43 @@ function initContactForm() {
   });
 }
 
+function initSpeakingForm() {
+  const form = $("#speaking-enquiry-form");
+  if (!form) return;
+
+  const status = $("#speaking-form-status");
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    status.textContent = "";
+
+    if (!form.checkValidity()) {
+      status.textContent = "Please complete the required fields.";
+      form.reportValidity();
+      return;
+    }
+
+    const data = new FormData(form);
+    if (String(data.get("company") || "").trim()) return;
+
+    const subject = `Speaking and media enquiry: ${data.get("format")}`;
+    const body = [
+      `Name: ${data.get("name")}`,
+      `Email: ${data.get("email")}`,
+      `Organisation or outlet: ${data.get("organisation") || "Not provided"}`,
+      `Event or programme: ${data.get("event") || "Not provided"}`,
+      `Format: ${data.get("format")}`,
+      `Topic: ${data.get("topic")}`,
+      `Proposed date or timeframe: ${data.get("date") || "Not provided"}`,
+      "",
+      "Request:",
+      String(data.get("message")),
+    ].join("\n");
+
+    status.textContent = "Opening your email application to review this enquiry.";
+    window.location.href = `mailto:${config.site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+}
+
 async function boot() {
   try {
     const main = $("#main-content");
@@ -101,6 +138,7 @@ async function boot() {
     initHeroSlideshow();
     initMemoryWall();
     initContactForm();
+    initSpeakingForm();
 
     // Portrait fallback if the real photo is missing
     const img = $("[data-portrait]");

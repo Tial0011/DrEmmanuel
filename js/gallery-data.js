@@ -3,14 +3,14 @@ export const galleryItems = [
   {
     id: 1,
     title: "Annual Scientific Assembly & Awards Ceremony",
-    category: "Conferences & Keynotes",
+    category: "Conferences & Events",
     categorySlug: "conferences",
-    badge: "Keynote & Leadership",
+    badge: "Speaking & Leadership",
     image: "assets/images/projects/IMG_6795.JPG.jpeg",
     thumb: "assets/images/projects/IMG_6795.JPG.jpeg",
     location: "Babcock University Teaching Hospital",
     date: "Scientific Assembly",
-    description: "Keynote address and award presentation at the BUAMS Clinical & Scientific Assembly, rallying emerging doctors and healthcare leaders.",
+    description: "Speaking at the BUAMS Clinical & Scientific Assembly and engaging emerging doctors and healthcare leaders.",
     featured: true
   },
   {
@@ -23,13 +23,13 @@ export const galleryItems = [
     thumb: "assets/images/projects/3ED56C6F-1A6E-49D2-B97B-795467A6EC87.JPG.jpeg",
     location: "Harvard HSIL Hackathon",
     date: "Innovation Summit",
-    description: "Delivering a keynote address on leveraging Artificial Intelligence for healthcare systems strengthening and practical diagnostics in African contexts.",
+    description: "Speaking on the use of Artificial Intelligence for healthcare systems strengthening and practical diagnostics in African contexts.",
     featured: true
   },
   {
     id: 3,
     title: "High-Level Global Health & Policy Summit",
-    category: "Conferences & Keynotes",
+    category: "Conferences & Events",
     categorySlug: "conferences",
     badge: "Global Health Policy",
     image: "assets/images/projects/WhatsApp Image 2026-10-31 at 10.32.32.jpeg",
@@ -81,7 +81,7 @@ export const galleryItems = [
   {
     id: 7,
     title: "CONSAMS Consortium of Medical Schools",
-    category: "Conferences & Keynotes",
+    category: "Conferences & Events",
     categorySlug: "conferences",
     badge: "Medical Education",
     image: "assets/images/projects/WhatsApp Image 2026-10-31 at 10.30.48.jpeg",
