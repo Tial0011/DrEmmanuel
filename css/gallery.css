@@ -206,15 +206,19 @@
 /* Bottom CTA Strip */
 .memory-cta-strip {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 32px;
   margin-top: 48px;
   padding: 34px 40px;
   background: linear-gradient(135deg, rgba(8, 166, 160, 0.16) 0%, rgba(6, 23, 45, 0.8) 100%);
   border: 1px solid rgba(8, 166, 160, 0.35);
   border-radius: 4px;
+  text-align: center;
 }
+
+.memory-cta-strip > .btn { align-self: center; }
 
 .memory-cta-strip__content h3 {
   font-size: 22px;
@@ -251,8 +255,9 @@
   }
   .memory-cta-strip {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     padding: 24px;
+    text-align: center;
   }
 }
 

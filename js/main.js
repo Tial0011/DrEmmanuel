@@ -61,6 +61,16 @@ function initContactForm() {
   if (!form) return;
 
   const status = $("#form-status");
+  document.querySelectorAll("[data-contact-type]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const select = $("#contact-type");
+      if (!select) return;
+      select.value = button.dataset.contactType;
+      document.querySelectorAll("[data-contact-type]").forEach((item) => item.classList.toggle("is-active", item === button));
+      $("#contact-name")?.focus();
+    });
+  });
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     status.textContent = "";
@@ -80,12 +90,13 @@ function initContactForm() {
       `Email: ${data.get("email")}`,
       `Organisation: ${data.get("organisation") || "Not provided"}`,
       `Enquiry type: ${data.get("type")}`,
+      `Optional timeframe: ${data.get("timeframe") || "Not provided"}`,
       "",
       "Message:",
       String(data.get("message")),
     ].join("\n");
 
-    status.textContent = "Opening your email application to send this enquiry.";
+    status.textContent = "Your enquiry is ready. Opening your email application for final review.";
     window.location.href = `mailto:${config.site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 }
@@ -95,6 +106,24 @@ function initSpeakingForm() {
   if (!form) return;
 
   const status = $("#speaking-form-status");
+  document.querySelectorAll("[data-speaking-topic]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const topic = button.dataset.speakingTopic;
+      const topicSelect = $("#speaker-topic");
+      const formatSelect = $("#speaker-format");
+      const message = $("#speaker-message");
+
+      if (topicSelect) topicSelect.value = topic;
+      if (formatSelect) formatSelect.value = "Talk or keynote";
+      if (message && !message.value.trim()) {
+        message.value = `I would like to invite Dr. Owolabi to speak on ${topic}. Please share availability and event requirements.`;
+      }
+
+      $("#speaking-enquiry-form")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.setTimeout(() => $("#speaker-name")?.focus({ preventScroll: true }), 450);
+    });
+  });
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     status.textContent = "";

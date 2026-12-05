@@ -195,21 +195,30 @@
         <p>My interests include artificial intelligence in medicine, digital health, medical education, antimicrobial resistance and stronger healthcare systems.</p>
       </div>
 
-      <dl class="about-facts" aria-label="Professional profile facts">
-        <div>
-          <dt>Professional identity</dt>
-          <dd>Physician · Health innovator · Institution builder</dd>
+      <section class="about-profile" aria-label="Professional profile">
+        <dl class="about-facts">
+          <div>
+            <dt>Professional identity</dt>
+            <dd>Physician · Health innovator · Institution builder</dd>
+          </div>
+          <div>
+            <dt>Recognition</dt>
+            <dd>2026 Diana Award recipient</dd>
+          </div>
+        </dl>
+        <div class="about-resource-grid" aria-label="Profile downloads">
+          <a href="assets/Dr_Emmanuel_Owolabi_Biography_Pack.pdf" download>
+            <span class="about-resource-grid__icon" aria-hidden="true">PDF</span>
+            <span><strong>Approved biography pack</strong><small>Biography and credentials</small></span>
+            <b aria-hidden="true">↓</b>
+          </a>
+          <a href="assets/Dr_Emmanuel_Owolabi_Media_Kit.pdf" download>
+            <span class="about-resource-grid__icon" aria-hidden="true">KIT</span>
+            <span><strong>Media kit</strong><small>Images and approved profile</small></span>
+            <b aria-hidden="true">↓</b>
+          </a>
         </div>
-        <div>
-          <dt>Recognition</dt>
-          <dd>2026 Diana Award recipient</dd>
-        </div>
-      </dl>
-
-      <div class="about-actions">
-        <a class="text-link" href="assets/Dr_Emmanuel_Owolabi_Biography_Pack.pdf" download>Download approved biography pack <span>↓</span></a>
-        <a class="text-link text-link--quiet" href="assets/Dr_Emmanuel_Owolabi_Media_Kit.pdf" download>Download media kit <span>↓</span></a>
-      </div>
+      </section>
     </div>
   </div>
 
@@ -390,10 +399,10 @@
   </div>
 
   <div class="speaking-grid" aria-label="Signature speaking topics">
-    <article><span>TOPIC 01</span><h3>AI &amp; Healthcare Innovation</h3><p>Responsible AI, African health-tech and the realities of implementation.</p></article>
-    <article><span>TOPIC 02</span><h3>Health Literacy &amp; Medical Education</h3><p>Clear communication, misinformation response and developing healthcare leaders.</p></article>
-    <article><span>TOPIC 03</span><h3>Research to Reality</h3><p>Research capacity, collaboration and the path from evidence to implementation.</p></article>
-    <article><span>TOPIC 04</span><h3>Leadership &amp; Institution Building</h3><p>Building teams, programmes and institutions designed to endure.</p></article>
+    <button type="button" class="speaking-topic-card" data-speaking-topic="AI &amp; Healthcare Innovation"><span>TOPIC 01</span><h3>AI &amp; Healthcare Innovation</h3><p>Responsible AI, African health-tech and the realities of implementation.</p><small>Invite Dr. Owolabi <b aria-hidden="true">↗</b></small></button>
+    <button type="button" class="speaking-topic-card" data-speaking-topic="Health Literacy &amp; Medical Education"><span>TOPIC 02</span><h3>Health Literacy &amp; Medical Education</h3><p>Clear communication, misinformation response and developing healthcare leaders.</p><small>Invite Dr. Owolabi <b aria-hidden="true">↗</b></small></button>
+    <button type="button" class="speaking-topic-card" data-speaking-topic="Research to Reality"><span>TOPIC 03</span><h3>Research to Reality</h3><p>Research capacity, collaboration and the path from evidence to implementation.</p><small>Invite Dr. Owolabi <b aria-hidden="true">↗</b></small></button>
+    <button type="button" class="speaking-topic-card" data-speaking-topic="Leadership &amp; Institution Building"><span>TOPIC 04</span><h3>Leadership &amp; Institution Building</h3><p>Building teams, programmes and institutions designed to endure.</p><small>Invite Dr. Owolabi <b aria-hidden="true">↗</b></small></button>
   </div>
 
   <div class="speaker-engagements">
@@ -525,11 +534,31 @@
   <div class="memory-cta-strip"><div class="memory-cta-strip__content"><p class="section-index light">THE NEXT CHAPTER</p><h3>From one room to the next, the work continues.</h3><p>Explore a fuller record of the collaborations, classrooms and conversations behind the mission.</p></div><a class="btn btn--primary" href="gallery.html">View all moments <span aria-hidden="true">↗</span></a></div>
 </section>
     <section class="insights-section" id="insights" aria-labelledby="insights-title">
-  <div class="insights-intro"><p class="section-index">05 / INSIGHTS</p><h2 id="insights-title">Teach publicly. Build visibly. Share what works.</h2><p>Three recurring lenses for examining healthcare, research and the work of developing people.</p></div>
-  <div class="insights-list">
-    <article><span>01</span><div><p>The African Health Fix</p><h3>Why health literacy is healthcare infrastructure</h3><small>A systems-level look at why patient understanding, communication and access are central to health outcomes.</small></div></article>
-    <article><span>02</span><div><p>Research to Reality</p><h3>Why useful evidence often stops before implementation</h3><small>Bridging the distance between research interest, practical competence and real-world healthcare improvement.</small></div></article>
-    <article><span>03</span><div><p>Beyond the White Coat</p><h3>The titles changed. The mission became clearer.</h3><small>Lessons from medicine, mentorship and building institutions that create opportunities for other people.</small></div></article>
+  <header class="insights-intro">
+    <p class="section-index">05 / INSIGHTS</p>
+    <h2 id="insights-title">Ideas for health, research and the work of becoming.</h2>
+    <p>These editorial categories are for Emmanuel’s own writing: clearly dated, genuinely authored or approved, and written with a distinction between evidence-led analysis and personal reflection.</p>
+  </header>
+
+  <div class="insights-editorial">
+    <article class="insight-category">
+      <div class="insight-category__top"><span>01</span><p>Systems &amp; health</p></div>
+      <h3>The African Health Fix</h3>
+      <p>Practical thinking on health literacy, healthcare systems and the barriers that shape access to better care.</p>
+      <dl class="insight-category__meta"><div><dt>Format</dt><dd>Analysis and practical perspective</dd></div></dl>
+    </article>
+    <article class="insight-category">
+      <div class="insight-category__top"><span>02</span><p>Evidence &amp; implementation</p></div>
+      <h3>Research to Reality</h3>
+      <p>How evidence moves through research capacity, collaboration and real-world healthcare implementation.</p>
+      <dl class="insight-category__meta"><div><dt>Format</dt><dd>Evidence-led commentary</dd></div></dl>
+    </article>
+    <article class="insight-category">
+      <div class="insight-category__top"><span>03</span><p>Career &amp; leadership</p></div>
+      <h3>Beyond the White Coat</h3>
+      <p>Personal reflection on medicine, mentorship, leadership and building institutions that create opportunity.</p>
+      <dl class="insight-category__meta"><div><dt>Format</dt><dd>Personal reflection</dd></div></dl>
+    </article>
   </div>
 </section>
 <section class="quote-section"><b>“</b><blockquote>The titles changed. The mission became clearer: build people, strengthen institutions and create practical solutions for better healthcare in Africa.</blockquote><p>Dr. Emmanuel A. Owolabi</p>
@@ -538,14 +567,18 @@
   <div class="contact-copy">
     <p class="section-index light">06 / CONTACT</p>
     <h2 id="contact-title">Let’s explore what we can build together.</h2>
-    <p>Working on a meaningful challenge in healthcare, research or education? Select the route that best describes your enquiry.</p>
+    <p>Choose the route that best describes your enquiry.</p>
+    <div class="contact-intents" aria-label="Enquiry routes">
+      <button type="button" data-contact-type="Institutional &amp; Research Collaboration"><span>01</span><strong>Institutional &amp; Research Collaboration</strong><b aria-hidden="true">↗</b></button>
+      <button type="button" data-contact-type="Healthcare Innovation &amp; Strategic Partnership"><span>02</span><strong>Healthcare Innovation &amp; Strategic Partnership</strong><b aria-hidden="true">↗</b></button>
+      <button type="button" data-contact-type="Speaking &amp; Media"><span>03</span><strong>Speaking &amp; Media</strong><b aria-hidden="true">↗</b></button>
+    </div>
     <div class="contact-actions">
       <a class="button yellow" data-config-href="site.email" data-prefix="mailto:" href="mailto:abiodunowolabi2000@gmail.com"><span data-config="site.email">abiodunowolabi2000@gmail.com</span> ↗</a>
-      <div class="social-links"><a href="https://x.com/_emmaco4real_" target="_blank" rel="noopener noreferrer">X</a><a href="https://www.instagram.com/_emmaco4real_" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.linkedin.com/in/emmaco4real" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
-      <a class="media-download" href="assets/Dr_Emmanuel_Owolabi_Media_Kit.pdf" download>Download complete media kit ↓</a>
     </div>
   </div>
   <form class="contact-form" id="collaboration-form" novalidate>
+    <p class="contact-form__intro">Share what you would like to develop, organise or discuss.</p>
     <div class="form-row">
       <label for="contact-name">Name <span aria-hidden="true">*</span></label>
       <input id="contact-name" name="name" autocomplete="name" required>
@@ -562,11 +595,14 @@
       <label for="contact-type">Enquiry type <span aria-hidden="true">*</span></label>
       <select id="contact-type" name="type" required>
         <option value="">Select an enquiry type</option>
-        <option>Research or institutional collaboration</option>
-        <option>Healthcare innovation or strategic partnership</option>
-        <option>Speaking or media</option>
-        <option>General enquiry</option>
+        <option>Institutional &amp; Research Collaboration</option>
+        <option>Healthcare Innovation &amp; Strategic Partnership</option>
+        <option>Speaking &amp; Media</option>
       </select>
+    </div>
+    <div class="form-row">
+      <label for="contact-timeframe">Optional timeframe <span>(optional)</span></label>
+      <input id="contact-timeframe" name="timeframe" placeholder="For example: Before September 2027">
     </div>
     <div class="form-row">
       <label for="contact-message">Message <span aria-hidden="true">*</span></label>
@@ -583,7 +619,6 @@
     <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
     <button class="button yellow" type="submit">Send enquiry ↗</button>
   </form>
-  <p id="privacy" class="privacy-note">Enquiries are processed only to respond to your request. Please do not send medical records or patient information.</p>
 </section>
   </main>
   <footer class="footer">

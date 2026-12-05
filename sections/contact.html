@@ -2,14 +2,18 @@
   <div class="contact-copy">
     <p class="section-index light">06 / CONTACT</p>
     <h2 id="contact-title">Let’s explore what we can build together.</h2>
-    <p>Working on a meaningful challenge in healthcare, research or education? Select the route that best describes your enquiry.</p>
+    <p>Choose the route that best describes your enquiry.</p>
+    <div class="contact-intents" aria-label="Enquiry routes">
+      <button type="button" data-contact-type="Institutional &amp; Research Collaboration"><span>01</span><strong>Institutional &amp; Research Collaboration</strong><b aria-hidden="true">↗</b></button>
+      <button type="button" data-contact-type="Healthcare Innovation &amp; Strategic Partnership"><span>02</span><strong>Healthcare Innovation &amp; Strategic Partnership</strong><b aria-hidden="true">↗</b></button>
+      <button type="button" data-contact-type="Speaking &amp; Media"><span>03</span><strong>Speaking &amp; Media</strong><b aria-hidden="true">↗</b></button>
+    </div>
     <div class="contact-actions">
       <a class="button yellow" data-config-href="site.email" data-prefix="mailto:" href="mailto:abiodunowolabi2000@gmail.com"><span data-config="site.email">abiodunowolabi2000@gmail.com</span> ↗</a>
-      <div class="social-links"><a href="https://x.com/_emmaco4real_" target="_blank" rel="noopener noreferrer">X</a><a href="https://www.instagram.com/_emmaco4real_" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.linkedin.com/in/emmaco4real" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
-      <a class="media-download" href="assets/Dr_Emmanuel_Owolabi_Media_Kit.pdf" download>Download complete media kit ↓</a>
     </div>
   </div>
   <form class="contact-form" id="collaboration-form" novalidate>
+    <p class="contact-form__intro">Share what you would like to develop, organise or discuss.</p>
     <div class="form-row">
       <label for="contact-name">Name <span aria-hidden="true">*</span></label>
       <input id="contact-name" name="name" autocomplete="name" required>
@@ -26,11 +30,14 @@
       <label for="contact-type">Enquiry type <span aria-hidden="true">*</span></label>
       <select id="contact-type" name="type" required>
         <option value="">Select an enquiry type</option>
-        <option>Research or institutional collaboration</option>
-        <option>Healthcare innovation or strategic partnership</option>
-        <option>Speaking or media</option>
-        <option>General enquiry</option>
+        <option>Institutional &amp; Research Collaboration</option>
+        <option>Healthcare Innovation &amp; Strategic Partnership</option>
+        <option>Speaking &amp; Media</option>
       </select>
+    </div>
+    <div class="form-row">
+      <label for="contact-timeframe">Optional timeframe <span>(optional)</span></label>
+      <input id="contact-timeframe" name="timeframe" placeholder="For example: Before September 2027">
     </div>
     <div class="form-row">
       <label for="contact-message">Message <span aria-hidden="true">*</span></label>
@@ -47,5 +54,4 @@
     <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
     <button class="button yellow" type="submit">Send enquiry ↗</button>
   </form>
-  <p id="privacy" class="privacy-note">Enquiries are processed only to respond to your request. Please do not send medical records or patient information.</p>
 </section>
