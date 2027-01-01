@@ -28,7 +28,7 @@ export function createLightbox(items = []) {
         <div class="lightbox-content">
           <figure class="lightbox-figure">
             <div class="lightbox-image-wrap">
-              <img class="lightbox-img" src="" alt="" />
+              <img class="lightbox-img" alt="" />
               <div class="lightbox-spinner" aria-hidden="true"></div>
             </div>
             <figcaption class="lightbox-caption">
@@ -69,6 +69,13 @@ export function createLightbox(items = []) {
       } else if (e.key === "ArrowRight") {
         e.preventDefault();
         next();
+      } else if (e.key === "Tab") {
+        /* Keep keyboard focus inside the open viewer. */
+        const buttons = [...modal.querySelectorAll("button")];
+        const at = buttons.indexOf(document.activeElement);
+        e.preventDefault();
+        const step = e.shiftKey ? -1 : 1;
+        buttons[at < 0 ? 0 : (at + step + buttons.length) % buttons.length].focus();
       }
     });
   }

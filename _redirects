@@ -1,0 +1,6 @@
+# Working files live in this repository but are not pages of the site.
+# /update/insights/posts.json stays readable: the email service uses it.
+/README.md          /404.html  404!
+/update/:file       /404.html  404!
+/scripts/*          /404.html  404!
+/subscriptions/*    /404.html  404!

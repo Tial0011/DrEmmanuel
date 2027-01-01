@@ -85,7 +85,7 @@ function initContactForm() {
       String(data.get("message")),
     ].join("\n");
 
-    status.textContent = "Opening your email application to send this enquiry.";
+    status.textContent = `Your email app should now open with this enquiry ready to send. If it does not, write to ${config.site.email}.`;
     window.location.href = `mailto:${config.site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 }
@@ -122,7 +122,7 @@ function initSpeakingForm() {
       String(data.get("message")),
     ].join("\n");
 
-    status.textContent = "Opening your email application to review this enquiry.";
+    status.textContent = `Your email app should now open with this enquiry ready to review. If it does not, write to ${config.site.email}.`;
     window.location.href = `mailto:${config.site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 }

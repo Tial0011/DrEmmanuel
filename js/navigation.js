@@ -6,7 +6,7 @@ export function initNavigation() {
   if (!navbar) return;
 
   // Render links from config
-  const linkHTML = (cls) => config.nav.map((n, index) => `<a class="${cls}" href="${n.href || `#${n.id}`}"${n.href ? "" : ` data-target="${n.id}" data-index="${String(index + 1).padStart(2, "0")}"`}>${n.label}</a>`).join("");
+  const linkHTML = (cls) => config.nav.map((n, index) => `<a class="${cls}" href="${n.href || `#${n.id}`}"${n.href ? "" : ` data-target="${n.id}"`} data-index="${String(index + 1).padStart(2, "0")}">${n.label}</a>`).join("");
   $("[data-nav-links]").innerHTML = linkHTML("navbar__link");
   $("[data-mobile-links]").insertAdjacentHTML("afterbegin", linkHTML("mobile-menu__link"));
   const desktopLinks = $("[data-nav-links]");
@@ -39,7 +39,7 @@ export function initNavigation() {
   toggle.addEventListener("click", () => setOpen(!menu.classList.contains("is-open")));
   menu.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
-  window.matchMedia("(min-width: 960px)").addEventListener("change", (e) => e.matches && setOpen(false));
+  window.matchMedia("(min-width: 1051px)").addEventListener("change", (e) => e.matches && setOpen(false));
 
   // Scroll-spy
   const links = $$("[data-target]");

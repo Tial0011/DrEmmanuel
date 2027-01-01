@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       card.innerHTML = `
         <div class="memory-card__media">
-          <img class="memory-card__img" src="${item.thumb || item.image}" alt="${item.title}" loading="lazy">
+          <img class="memory-card__img" src="${item.thumb || item.image}" alt="" loading="lazy" decoding="async">
           <span class="memory-card__badge">${item.badge || item.category}</span>
           <div class="memory-card__overlay">
             <span class="memory-card__zoom-pill">
@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
         </div>
         <div class="memory-card__body">
-          <h3 class="memory-card__title">${item.title}</h3>
+          <h2 class="memory-card__title">${item.title}</h2>
           <p class="memory-card__desc">${item.description}</p>
           <div class="memory-card__footer">
             <span class="memory-card__location">
@@ -76,9 +76,14 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   filterButtons.forEach((btn) => {
+    const slug = btn.dataset.filter;
+    const total = slug === "all" ? galleryItems.length : galleryItems.filter((item) => item.categorySlug === slug).length;
+    btn.querySelector(".filter-count").textContent = total;
     btn.addEventListener("click", () => {
-      filterButtons.forEach((b) => b.classList.remove("is-active"));
-      btn.classList.add("is-active");
+      filterButtons.forEach((b) => {
+        b.classList.toggle("is-active", b === btn);
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
       applyFilter(btn.dataset.filter);
     });
   });
@@ -92,11 +97,16 @@ document.addEventListener("DOMContentLoaded", () => {
       navbar.classList.toggle("is-open", open);
       menu.classList.toggle("is-open", open);
       toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       document.body.style.overflow = open ? "hidden" : "";
     };
     toggle.addEventListener("click", () => setOpen(!menu.classList.contains("is-open")));
     menu.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("is-open")) setOpen(false); });
+    window.matchMedia("(min-width: 1051px)").addEventListener("change", (e) => e.matches && setOpen(false));
   }
+
+  document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
 
   // Initial render
   renderGrid();
