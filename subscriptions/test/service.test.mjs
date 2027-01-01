@@ -41,7 +41,7 @@ beforeEach(() => {
   store = getStore({ name: 's' + n++, edgeURL, uncachedEdgeURL: edgeURL, token: 't', siteID: 'x', consistency: 'strong' });
   mail = []; posts = three('2027-01-01'); refuse = null; clock = at('2027-01-01T20:00');
   const keys = new Set();
-  s = createService({ store, loadPosts: async () => posts, site: 'https://x.test', api: 'https://api.test', now: () => clock, sleep: async () => {}, log() {},
+  s = createService({ store, loadPosts: async () => posts, site: 'https://x.test', api: 'https://api.test', enquiryTo: 'owner@example.org', now: () => clock, sleep: async () => {}, log() {},
     send: async (m, key) => { if (refuse) throw refuse(m); if (keys.has(key)) throw Object.assign(new Error(), { code: 'invalid_idempotent_request', status: 409 }); keys.add(key); mail.push(m); } });
 });
 const want = { email: ' Ada@Example.org', cats: ['thought', 'health', 'opportunity'], freq: 'daily', time: '08:00', tz: 'Africa/Lagos' };
@@ -132,4 +132,25 @@ test('sign-up cannot be used to flood an inbox', async () => {
   assert.equal(mail.length, 3);
   clock += 24 * 3600e3; await s.tidy();
   assert.equal((await store.list({ prefix: 'confirm/' })).blobs.length, 0);
+});
+
+const ask = { kind: 'speaking', name: 'Ada\nBcc: x', email: 'Ada@Example.org', format: 'Talk or keynote', topic: 'Other', message: 'Hello <b>\nThere', consent: 'on' };
+test('an enquiry goes to the owner, with replies to the sender, and is not stored', async () => {
+  assert.deepEqual(await s.enquiry(ask), { ok: true });
+  const m = mail[0];
+  assert.equal(m.to, 'owner@example.org'); assert.equal(m.reply_to, 'ada@example.org');
+  assert.equal(m.subject, 'Speaking and media enquiry: Talk or keynote, from Ada Bcc: x');
+  assert.match(m.html, /Hello &#60;b&#62;/); assert.match(m.text, /Event or programme: Not provided/);
+  const [{ key }] = (await store.list({ prefix: 'enquiry/' })).blobs;
+  assert.ok(!key.includes('ada')); assert.equal(await store.get(key), '');
+  clock += 24 * 3600e3; await s.tidy();
+  assert.equal((await store.list({ prefix: 'enquiry/' })).blobs.length, 0);
+});
+test('bad, automated and excessive enquiries are not passed on', async () => {
+  for (const bad of [{ kind: 'x' }, { kind: 'toString' }, { name: ' ' }, { email: 'no' }, { consent: undefined }, { message: 'x'.repeat(4001) }, { kind: 'contact' }]) await assert.rejects(s.enquiry({ ...ask, ...bad }), e => e.status === 400);
+  assert.deepEqual(await s.enquiry({ ...ask, company: 'bot' }), { ok: true });
+  assert.equal(mail.length, 0);
+  for (let i = 0; i < 5; i++) await s.enquiry({ ...ask, message: 'm' + i });
+  await assert.rejects(s.enquiry(ask), e => e.status === 429);
+  assert.equal(mail.length, 5);
 });

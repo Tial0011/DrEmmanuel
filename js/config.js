@@ -5,6 +5,7 @@ export const config = {
     monogram: "EAO",
     tagline: "Physician · Health Innovator · Institution Builder",
     email: "abiodunowolabi2000@gmail.com",
+    enquiryApi: "https://emmanuel-daily-posts.netlify.app/api/enquiry",
     year: new Date().getFullYear(),
   },
 
@@ -32,6 +33,7 @@ export const config = {
   },
   sections: [
     "sections/home.html",
+    "sections/today.html",
     "sections/about.html",
     "sections/selected-works.html",
     "sections/publications.html",

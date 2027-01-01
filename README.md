@@ -44,6 +44,9 @@ Upload the folder as is to Netlify, GitHub Pages or any static host; publish dir
 - **Nav links:** edit `js/config.js` (`nav`). A nav item's `id` must match the section's `id`.
 - **Homepage section order:** edit the `include:sections/...` entries in `index.template.html`, then run `node scripts/build-homepage.mjs`.
 - **Homepage section content:** edit its file in `sections/`, then run `node scripts/build-homepage.mjs`.
+- **Newest posts on the homepage:** they come from `update/insights/posts.json` each time either build script runs.
+- **Testimonials:** add `{ "quote", "name", "role", "permission": true }` entries to `update/testimonials.json`, then run `node scripts/build-homepage.mjs`. The section stays off the page while the list is empty.
+- **Enquiry forms:** both homepage forms send through `/api/enquiry` in `subscriptions/`.
 - **Colours and type:** edit `css/variables.css` only.
 - **Email and socials:** `js/config.js`, plus the three social links in `components/footer.html` (currently generic placeholders).
 - **Portrait:** replace `assets/images/portrait.jpg` with a high-resolution photo (about 1200px wide). The current file is a temporary crop from a phone screenshot. If the file is missing, `portrait-placeholder.svg` is used.

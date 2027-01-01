@@ -11,7 +11,7 @@ site, or `update/insights/posts.json` if that fails.
 
 | Part | What it does |
 |---|---|
-| `netlify/functions/api.mjs` | Subscribe, confirm, change choices, unsubscribe |
+| `netlify/functions/api.mjs` | Subscribe, confirm, change choices, unsubscribe, and pass on homepage enquiries |
 | `netlify/functions/tick.mjs` | Every half hour, starts a delivery if anyone is due |
 | `netlify/functions/deliver.mjs` | Sends the emails that are due, through Resend |
 | `lib/` | The schedule, the choice of posts, the emails and the storage (Netlify Blobs) |
@@ -23,12 +23,14 @@ site, or `update/insights/posts.json` if that fails.
 | `RESEND_API_KEY` | yes | Sign-up stays closed until this is set. Redeploy after setting it. |
 | `MAIL_FROM` | no | Default `Dr. Emmanuel Owolabi <daily@dremmanuelowolabi.com>`. The domain must be verified in Resend. |
 | `MAIL_REPLY_TO` | no | Where replies go |
+| `ENQUIRY_TO` | no | Who receives the homepage enquiries. Default: the address on the site. |
 
 ## Behaviour worth knowing
 
 - An address is stored only after its owner opens the confirmation link. Unsubscribing deletes it.
 - A daily email waits up to six hours when the day's posts are late. Missed posts go in the next one.
 - Closed opportunities are left out. No post is sent twice to the same reader.
+- Enquiries are emailed on and not stored. At most 40 a day, and 5 from one address, are accepted.
 - If Resend's daily limit is reached, the remaining readers stay queued and are emailed once it resets.
 
 Run `npm install && npm test` in this folder before you deploy it.

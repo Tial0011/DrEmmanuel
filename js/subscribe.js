@@ -1,4 +1,5 @@
-/* Email sign-up. Fills every [data-subscribe] element: "new" shows the sign-up form, "manage" the
+/* Email sign-up. Fills every [data-subscribe] element: "new" shows the sign-up form, "quick" the
+   homepage's email-only form, "manage" the
    page behind the links in the emails. The service itself is in /subscriptions. */
 const API = document.documentElement.dataset.subscribeApi || "https://emmanuel-daily-posts.netlify.app/api/";
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -105,6 +106,29 @@ function signUp(root) {
     el("p", { className: "subscribe-small" }, "Free. Your email address is used only to send the posts you choose, and you can change or stop them from any email."));
 }
 
+/* The homepage form asks only for an email address: all three posts, daily at 8 AM local time. */
+function quick(root) {
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "Africa/Lagos";
+  const email = el("input", { id: "quick-email", name: "email", type: "email", autocomplete: "email", placeholder: "you@example.com", required: true });
+  const trap = el("div", { className: "form-honeypot" }, el("label", { htmlFor: "quick-company" }, "Leave this field empty"), el("input", { id: "quick-company", name: "company", tabIndex: -1, autocomplete: "off" }));
+  trap.setAttribute("aria-hidden", "true");
+  const submit = el("button", { className: "btn btn--primary", type: "submit" }, "Send me the posts");
+  const status = el("p", { className: "form-status" }); status.setAttribute("role", "status");
+  const form = el("form", { className: "quick-form", noValidate: true }, el("label", { htmlFor: "quick-email" }, "Email address"), el("div", { className: "quick-form__row" }, email, submit), trap, status);
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!(email.value.trim() && email.checkValidity())) { status.textContent = "Enter a valid email address."; email.focus(); return; }
+    const address = email.value.trim();
+    submit.disabled = true; status.textContent = "One moment…";
+    try {
+      await call("subscribe", { cats: CATS.map(c => c[0]), freq: "daily", time: "08:00", tz, email: address, company: form.elements.company.value });
+      root.dataset.touched = "1";
+      message(root, "Check your inbox", `We’ve sent a link to ${address}. Open it to start your posts. If it isn’t there in a few minutes, look in your spam folder.`);
+    } catch (e) { status.textContent = e.message; submit.disabled = false; }
+  });
+  root.replaceChildren(form, el("p", { className: "quick-form__note" }, `Sent daily at 8:00 AM, ${city(tz)} time. `, el("a", { href: "insights/#subscribe" }, "Choose other topics or times")));
+}
+
 const nextText = v => new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit", hour12: true, timeZone: v.prefs.tz }).format(new Date(v.next));
 const browse = () => el("a", { className: "btn btn--primary", href: "/insights/" }, "Read the posts now");
 
@@ -144,7 +168,7 @@ async function managePage(root) {
   }
 }
 
-for (const root of document.querySelectorAll("[data-subscribe]")) (root.dataset.subscribe === "manage" ? managePage : signUp)(root);
+for (const root of document.querySelectorAll("[data-subscribe]")) ({ manage: managePage, quick }[root.dataset.subscribe] || signUp)(root);
 if (document.querySelector("[data-subscribe=manage]")) addEventListener("hashchange", () => { if (/^#(confirm|manage)=/.test(location.hash)) location.reload(); });
 
 /* On Insights the form is folded away. Links to #subscribe open it. */

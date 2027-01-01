@@ -24,7 +24,8 @@ node scripts/insights/build.mjs
 
 The builder creates `insights/index.html`. It validates the complete feed before
 writing and replaces the generated page only after a successful build. Approved
-posts are published at `https://dremmanuelowolabi.com/insights/`.
+posts are published at `https://dremmanuelowolabi.com/insights/`. The same command also
+rebuilds the homepage `index.html`, which shows the newest post of each kind, so commit both pages.
 
 ## Add a reviewed edition
 

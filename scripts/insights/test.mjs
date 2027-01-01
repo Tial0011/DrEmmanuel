@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {displayTitle,mergeFeeds,verifyFeed} from './build.mjs';
+import {latestPosts,testimonials} from '../homepage-content.mjs';
 const template=fs.readFileSync(new URL('./index.template.html',import.meta.url),'utf8');
 assert.match(template,/<h1 id="insights-title" class="visually-hidden">Insights<\/h1>/);
 assert.match(template,/class="count visually-hidden"/);
@@ -79,6 +80,15 @@ const corrected={...thought,title:'Corrected thought',excerpt:'Corrected excerpt
 assert.deepEqual(mergeFeeds([wrap([thought]),wrap([corrected])]).posts,[corrected]);
 assert.throws(()=>mergeFeeds([wrap([thought]),wrap([{...corrected,date:'2026-11-25'}])]),/date-prefixed unique slug/);
 assert.throws(()=>mergeFeeds([wrap([thought]),wrap([{...thought,date:'2026-11-25',id:'2026-11-25-test-thought'}])]),/duplicate editorial copy|original date/);
+
+const home=latestPosts([health,{...thought,id:'2026-11-20-old',date:'2026-11-20',title:'Old thought'},thought,{...opportunity,title:'Grants <B>'}]);
+assert.match(home.date,/datetime="2026-11-24">Tuesday,? 24 November 2026</);
+assert.deepEqual([...home.posts.matchAll(/#post\/([^"]+)/g)].map(m=>m[1]),[thought.id,health.id,opportunity.id]);
+assert.match(home.posts,/Health, 22 October 2026</);
+assert.match(home.posts,/Grants &#60;B&#62;/);
+assert.equal(testimonials([]),'');
+assert.throws(()=>testimonials([{quote:'Kind',name:'Ada',role:'Mentee'}]),/permission/);
+assert.match(testimonials([{quote:'Kind',name:'Ada',role:'Mentee',permission:true}]),/<strong>Ada<\/strong><span>Mentee</);
 
 const temp=fs.mkdtempSync(path.join(os.tmpdir(),'insights-merge-test-'));
 try{
