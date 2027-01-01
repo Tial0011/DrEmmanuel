@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
               ${item.location || "Field Archive"}
             </span>
-            <span class="memory-card__action">View larger</span>
+            <span class="memory-card__action">Expand <span aria-hidden="true">↗</span></span>
           </div>
         </div>
       `;
@@ -79,7 +79,6 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => {
       filterButtons.forEach((b) => b.classList.remove("is-active"));
       btn.classList.add("is-active");
-      filterButtons.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
       applyFilter(btn.dataset.filter);
     });
   });
