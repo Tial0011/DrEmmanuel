@@ -36,7 +36,16 @@
  <div class="insights-toolbar">
   <div class="wrap insights-controls">
    <div class="filters" role="group" aria-label="Filter posts by topic"><button class="filter" type="button" data-filter="all" aria-pressed="true">All</button><button class="filter" type="button" data-filter="thought" aria-pressed="false">Thought for the Day</button><button class="filter" type="button" data-filter="health" aria-pressed="false">Health</button><button class="filter" type="button" data-filter="opportunity" aria-pressed="false">Opportunity</button></div>
-   <label class="mobile-filter" for="filter-select"><span class="mobile-filter__label">Browse topics</span><select id="filter-select"><option value="all">All categories</option><option value="thought">Thought for the Day</option><option value="health">Health</option><option value="opportunity">Opportunity</option></select></label>
+   <details class="mobile-filter">
+    <summary class="mobile-filter__summary"><span class="mobile-filter__label">Browse topics</span><span class="mobile-filter__selected" id="mobile-filter-selected">All categories</span><span class="mobile-filter__chevron" aria-hidden="true"></span></summary>
+    <div class="mobile-filter__menu" role="group" aria-label="Filter posts by topic">
+     <p class="mobile-filter__menu-title">Explore the archive</p>
+     <button class="mobile-filter__option" type="button" data-mobile-filter="all" aria-pressed="true"><span class="mobile-filter__marker mobile-filter__marker--all" aria-hidden="true"></span><span class="mobile-filter__option-copy"><strong>All categories</strong><small>Every insight in one place</small></span><span class="mobile-filter__check" aria-hidden="true">✓</span></button>
+     <button class="mobile-filter__option" type="button" data-mobile-filter="thought" aria-pressed="false"><span class="mobile-filter__marker mobile-filter__marker--thought" aria-hidden="true"></span><span class="mobile-filter__option-copy"><strong>Thought for the Day</strong><small>Reflection and encouragement</small></span><span class="mobile-filter__check" aria-hidden="true">✓</span></button>
+     <button class="mobile-filter__option" type="button" data-mobile-filter="health" aria-pressed="false"><span class="mobile-filter__marker mobile-filter__marker--health" aria-hidden="true"></span><span class="mobile-filter__option-copy"><strong>Health</strong><small>Useful health guidance</small></span><span class="mobile-filter__check" aria-hidden="true">✓</span></button>
+     <button class="mobile-filter__option" type="button" data-mobile-filter="opportunity" aria-pressed="false"><span class="mobile-filter__marker mobile-filter__marker--opportunity" aria-hidden="true"></span><span class="mobile-filter__option-copy"><strong>Opportunity</strong><small>Funding and career openings</small></span><span class="mobile-filter__check" aria-hidden="true">✓</span></button>
+    </div>
+   </details>
   </div>
  </div>
  <section class="wrap browse" aria-labelledby="browse-title">
@@ -69,7 +78,7 @@
 const postData=JSON.parse(document.getElementById("post-data").textContent);
 const labels={thought:"Thought for the Day",health:"Health",opportunity:"Opportunity"};const rank={thought:0,health:1,opportunity:2};
 const state={filter:"all",month:"all",current:null,returnTo:null};
-const cards=document.getElementById("cards"),index=document.getElementById("index-view"),reader=document.getElementById("article-view"),buttons=[...document.querySelectorAll("[data-filter]")],filterSelect=document.getElementById("filter-select"),monthJumps=document.getElementById("month-jumps");
+const cards=document.getElementById("cards"),index=document.getElementById("index-view"),reader=document.getElementById("article-view"),buttons=[...document.querySelectorAll("[data-filter]")],mobileFilter=document.querySelector(".mobile-filter"),mobileFilterSummary=mobileFilter.querySelector("summary"),mobileFilterSelected=document.getElementById("mobile-filter-selected"),mobileFilterOptions=[...mobileFilter.querySelectorAll("[data-mobile-filter]")],monthJumps=document.getElementById("month-jumps");
 const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
 const articleHash=p=>"#post/"+encodeURIComponent(p.id);
 const titleStopWords=new Set("a an and are as at be by for from in into is it of on or the to with until what who how which up".split(" "));
@@ -137,7 +146,7 @@ function renderCards(){
  const availableMonths=[...new Set(matchingPosts.map(p=>p.date.slice(0,7)))];
  if(state.month!=="all"&&!availableMonths.includes(state.month))state.month="all";
  const posts=state.month==="all"?matchingPosts:matchingPosts.filter(p=>p.date.slice(0,7)===state.month);
- cards.replaceChildren();monthJumps.replaceChildren();for(const b of buttons)b.setAttribute("aria-pressed",String(b.dataset.filter===state.filter));filterSelect.value=state.filter;document.getElementById("result-count").textContent=posts.length===1?"1 post":posts.length+" posts";monthJumps.hidden=availableMonths.length<2;
+ cards.replaceChildren();monthJumps.replaceChildren();for(const b of buttons)b.setAttribute("aria-pressed",String(b.dataset.filter===state.filter));for(const option of mobileFilterOptions)option.setAttribute("aria-pressed",String(option.dataset.mobileFilter===state.filter));mobileFilterSelected.textContent=state.filter==="all"?"All categories":labels[state.filter];document.getElementById("result-count").textContent=posts.length===1?"1 post":posts.length+" posts";monthJumps.hidden=availableMonths.length<2;
  if(!monthJumps.hidden){
   const all=make("button","month-jump month-jump--all","All months");all.type="button";all.dataset.month="all";all.setAttribute("aria-pressed",String(state.month==="all"));monthJumps.append(all);
   let navYear="",navYearGroup,navYearLinks;
@@ -188,7 +197,7 @@ function renderArticle(post){
  }else root.append(text);
  reader.replaceChildren(root);return h;
 }
-function route({moveFocus=false}={}){let id="";try{if(location.hash.startsWith("#post/"))id=decodeURIComponent(location.hash.slice(6))}catch{}const post=postData.find(p=>p.id===id);if(post){index.hidden=true;reader.hidden=false;state.current=id;document.title=post.title+" | Insights";const h=renderArticle(post);if(moveFocus){window.scrollTo(0,0);h.focus({preventScroll:true})}}else{const was=state.current;reader.hidden=true;index.hidden=false;state.current=null;document.title="Insights | Dr. Emmanuel A. Owolabi";if(moveFocus&&was){const target=[...cards.querySelectorAll("[data-open]")].find(a=>a.dataset.open===state.returnTo)||(filterSelect.getClientRects().length?filterSelect:buttons[0]);target.focus()}}}
+function route({moveFocus=false}={}){let id="";try{if(location.hash.startsWith("#post/"))id=decodeURIComponent(location.hash.slice(6))}catch{}const post=postData.find(p=>p.id===id);if(post){index.hidden=true;reader.hidden=false;state.current=id;document.title=post.title+" | Insights";const h=renderArticle(post);if(moveFocus){window.scrollTo(0,0);h.focus({preventScroll:true})}}else{const was=state.current;reader.hidden=true;index.hidden=false;state.current=null;document.title="Insights | Dr. Emmanuel A. Owolabi";if(moveFocus&&was){const target=[...cards.querySelectorAll("[data-open]")].find(a=>a.dataset.open===state.returnTo)||(mobileFilterSummary.getClientRects().length?mobileFilterSummary:buttons[0]);target.focus()}}}
 function ensureArchiveBackEntry(){
  if(!location.hash.startsWith("#post/")||(history.state&&history.state.insightsView==="article"))return;
  const articleUrl=location.href;
@@ -196,7 +205,9 @@ function ensureArchiveBackEntry(){
  history.pushState({insightsView:"article"},"",articleUrl);
 }
 for(const b of buttons)b.addEventListener("click",()=>{state.filter=b.dataset.filter;renderCards()});
-filterSelect.addEventListener("change",()=>{state.filter=filterSelect.value;renderCards()});
+for(const option of mobileFilterOptions)option.addEventListener("click",()=>{state.filter=option.dataset.mobileFilter;mobileFilter.open=false;renderCards();mobileFilterSummary.focus({preventScroll:true})});
+mobileFilter.addEventListener("keydown",e=>{if(e.key==="Escape"&&mobileFilter.open){mobileFilter.open=false;mobileFilterSummary.focus()}});
+document.addEventListener("click",e=>{if(!mobileFilter.contains(e.target))mobileFilter.open=false});
 monthJumps.addEventListener("click",e=>{const button=e.target.closest("button[data-month]");if(!button)return;state.month=button.dataset.month;renderCards();const selected=[...monthJumps.querySelectorAll("button[data-month]")].find(item=>item.dataset.month===state.month);if(selected)selected.focus({preventScroll:true})});
 document.addEventListener("click",e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest("a[data-open]");if(a)state.returnTo=a.dataset.open});
 window.addEventListener("hashchange",()=>route({moveFocus:true}));renderCards();ensureArchiveBackEntry();route();
