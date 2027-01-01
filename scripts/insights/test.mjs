@@ -23,6 +23,8 @@ assert.match(template,/class="footer__socials"/);
 assert.match(template,/fonts\.googleapis\.com\/css2\?family=Fraunces/);
 assert.match(template,/post\.category==="thought"/);
 assert.match(template,/thought-feature/);
+assert.match(template,/src="\.\.\/js\/share-thought\.js[^]*const postData=/);
+assert.match(template,/root\.append\(window\.thoughtShare\(post\)\)/);
 assert.match(template,/function appendHealthBody\(post,text\)/);
 assert.match(template,/health-steps/);
 assert.match(template,/health-warning/);
