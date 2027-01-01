@@ -326,6 +326,7 @@ h3 { font-size: clamp(1.35rem, 1.9vw, 1.7rem); }
 .insights-intro h2 { font-size: clamp(2.1rem, 4.1vw, 3.6rem); }
 .insights-intro h2 span { display: block; }
 .insights-intro > p { margin: 1.25rem 0 1.75rem; color: var(--text); font-size: 1.125rem; line-height: 1.5; }
+.insights-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 .insights-list article { padding: 1.5rem 0 1.75rem; border-top: 3px solid var(--navy); }
 .insights-list article > p { font-weight: 600; color: #007a71; }
 .insights-list h3 { margin: .3rem 0 .6rem; font-size: clamp(1.45rem, 2.3vw, 2rem); }

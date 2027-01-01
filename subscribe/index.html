@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Choose which of Dr. Emmanuel A. Owolabi’s daily posts you receive by email, how often and at what time.">
+<link rel="canonical" href="https://dremmanuelowolabi.com/subscribe/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your daily posts | Dr. Emmanuel A. Owolabi">
+<meta property="og:description" content="Choose which of Dr. Emmanuel A. Owolabi’s daily posts you receive by email, how often and at what time.">
+<meta property="og:url" content="https://dremmanuelowolabi.com/subscribe/">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Your daily posts | Dr. Emmanuel A. Owolabi</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<meta name="theme-color" content="#ffc21a">
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/main.css?v=20270101">
+<link rel="stylesheet" href="../css/subscribe.css?v=20270101">
+</head>
+<body class="subscribe-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="navbar">
+ <div class="container navbar__inner">
+  <a class="brand-mark" href="../index.html" aria-label="Dr. Emmanuel A. Owolabi, home"><span class="brand-mark__logo" aria-hidden="true">EAO</span><div><strong>Dr. Emmanuel A. Owolabi</strong><small>Physician · Health Innovator · Institution Builder</small></div></a>
+  <nav class="navbar__links" aria-label="Primary">
+   <a class="navbar__link" href="../index.html#about">About</a><a class="navbar__link" href="../index.html#work">Work &amp; Impact</a><a class="navbar__link" href="../index.html#research">Research</a><a class="navbar__link" href="../index.html#speaking">Speaking &amp; Media</a><a class="navbar__link" href="../insights/">Insights</a><a class="navbar__link" href="../gallery.html">Gallery</a>
+  </nav>
+  <a class="btn btn--primary btn--small navbar__cta" href="../index.html#contact">Collaborate</a>
+  <button class="navbar__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span aria-hidden="true"></span></button>
+ </div>
+</header>
+<nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+ <a class="mobile-menu__link" href="../index.html#about">About</a><a class="mobile-menu__link" href="../index.html#work">Work &amp; Impact</a><a class="mobile-menu__link" href="../index.html#research">Research</a><a class="mobile-menu__link" href="../index.html#speaking">Speaking &amp; Media</a><a class="mobile-menu__link" href="../insights/">Insights</a><a class="mobile-menu__link" href="../gallery.html">Gallery</a><a class="btn btn--primary" href="../index.html#contact">Collaborate</a>
+</nav>
+<main id="main">
+ <section class="subscribe" aria-labelledby="subscribe-title">
+  <div class="subscribe__copy"><h1 id="subscribe-title">Your daily posts</h1><p>Choose what you receive, how often, and the time it reaches you.</p></div>
+  <div data-subscribe="manage"><noscript><p>Enable JavaScript to manage your subscription.</p></noscript></div>
+ </section>
+</main>
+<footer class="footer">
+ <div class="footer__brand"><span aria-hidden="true">EAO</span><p><strong>Dr. Emmanuel A. Owolabi</strong><small>Physician · Health Innovator · Institution Builder</small></p></div>
+ <nav class="footer__socials" aria-label="Social links"><a href="https://x.com/_emmaco4real_" target="_blank" rel="noopener noreferrer" aria-label="Dr. Owolabi on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.7 3H22l-7.2 8.2L23.3 21H16.6l-5.2-6.8L5.5 21H2.2l7.7-8.8L1.7 3h6.9l4.7 6.2L18.7 3Zm-1.2 16h1.8L7.6 4.9H5.7L17.5 19Z"/></svg></a><a href="https://www.instagram.com/_emmaco4real_/" target="_blank" rel="noopener noreferrer" aria-label="Dr. Owolabi on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.linkedin.com/in/emmaco4real" target="_blank" rel="noopener noreferrer" aria-label="Dr. Owolabi on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 8.3H2.7V21h3.5V8.3ZM4.5 3A2.1 2.1 0 1 0 4.5 7a2.1 2.1 0 0 0 0-4ZM21.3 13.7c0-3.8-2-5.6-4.7-5.6-2.2 0-3.2 1.2-3.7 2v-1.8H9.4V21h3.5v-6.3c0-1.7.3-3.3 2.4-3.3 2.1 0 2.1 1.9 2.1 3.4V21H21v-7.3h.3Z"/></svg></a></nav>
+ <p class="footer__copy">&copy; 2027 Dr. Emmanuel A. Owolabi. Building solutions for better healthcare in Africa. <a href="../index.html#contact">Contact</a></p>
+</footer>
+<script>
+const t=document.querySelector(".navbar__toggle"),m=document.getElementById("mobile-menu");
+const open=o=>{t.setAttribute("aria-expanded",String(o));t.setAttribute("aria-label",o?"Close menu":"Open menu");document.querySelector(".navbar").classList.toggle("is-open",o);m.classList.toggle("is-open",o);document.body.style.overflow=o?"hidden":""};
+t.addEventListener("click",()=>open(t.getAttribute("aria-expanded")!=="true"));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")open(false)});
+</script>
+<script type="module" src="../js/subscribe.js?v=20270101"></script>
+</body>
+</html>

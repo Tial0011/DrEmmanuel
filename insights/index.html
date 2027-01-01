@@ -16,6 +16,7 @@
 <link rel="preload" href="../assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/main.css?v=20270101">
 <link rel="stylesheet" href="../css/insights.css?v=20270101">
+<link rel="stylesheet" href="../css/subscribe.css?v=20270101">
 </head>
 <body class="insights-page">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -36,6 +37,10 @@
 <div id="index-view">
  <section class="insights-hero" aria-labelledby="hero-title">
   <div class="wrap"><h1 id="hero-title">Insights</h1><p class="intro">Thoughts for the day, useful health information and opportunities, collected in one searchable archive.</p></div>
+ </section>
+ <section class="subscribe" id="subscribe" aria-labelledby="subscribe-title">
+  <div class="subscribe__copy"><h2 id="subscribe-title">Grow a little every day</h2><p>Get a thought to start your day, health information you can use, and open opportunities with their deadlines. Choose what you want and when it reaches your inbox.</p></div>
+  <div data-subscribe="new"><noscript><p>Enable JavaScript to subscribe by email.</p></noscript></div>
  </section>
  <section class="wrap browse" aria-labelledby="browse-title">
   <div class="browse-head"><div><h2 id="browse-title" tabindex="-1">Posts by date</h2><p class="date-note">Edition dates are shown in West Africa Time (WAT).</p></div><p id="result-count" class="count" role="status" aria-live="polite"></p></div>
@@ -113,5 +118,6 @@ clearSearch.addEventListener("click",()=>{search.value="";state.query="";renderC
 document.addEventListener("click",e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest("a[data-open],a[data-home]");if(!a)return;if(a.hasAttribute("data-open")){state.returnTo=a.dataset.open;return}e.preventDefault();if(state.current){location.hash="";return}window.scrollTo(0,0);document.getElementById("hero-title").setAttribute("tabindex","-1");document.getElementById("hero-title").focus({preventScroll:true})});
 window.addEventListener("hashchange",()=>route({moveFocus:true}));renderCards();route();
 </script>
+<script type="module" src="../js/subscribe.js?v=20270101"></script>
 </body>
 </html>
