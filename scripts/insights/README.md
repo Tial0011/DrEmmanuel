@@ -12,6 +12,10 @@ box. In opportunity posts, headings such as `HOW TO APPLY` or `Eligibility`
 start a new section. The page shows every title in title case; `posts.json` keeps
 the original. If an acronym loses its capitals, add it to the list in `build.mjs`.
 
+Each Thought has a Share button that turns it into a story-size picture with the
+site link and handle at the bottom (`js/share-thought.js`). The picture is drawn
+in the reader's browser, so new thoughts get it without extra work.
+
 ## Validate and preview the initial archive
 
 From the repository root, run:
