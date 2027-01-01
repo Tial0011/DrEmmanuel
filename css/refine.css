@@ -1,0 +1,113 @@
+/* Refinements on top of the original look: one clear hero, larger text, fewer empty gaps. Loaded last. */
+.hero { display: block; min-height: 0; padding: clamp(112px, 15vh, 168px) max(24px, calc((100vw - 1200px) / 2)) clamp(64px, 9vh, 104px); }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: clamp(36px, 5vw, 80px); width: 100%; max-width: none; margin: 0; padding: 0; min-height: 0; }
+.hero__copy { max-width: none; padding: 0; margin: 0; }
+.hero__eyebrow { font-size: 13px; }
+.hero__title { max-width: none; font-size: clamp(38px, 4.7vw, 66px); line-height: 1.08; }
+/* The reveal used to clip letters such as g and p. */
+.hero .hero-title__phrase { clip-path: none; animation: none; transform: none; opacity: 1; }
+.hero__intro { max-width: 34em; font-size: clamp(17px, 1.35vw, 19px); line-height: 1.65; }
+.hero__actions .btn { min-height: 52px; font-size: 15px; }
+.hero .portrait { position: relative; inset: auto; width: 100%; max-width: 500px; margin: 0 0 0 auto; transform: none; }
+.hero .portrait__stack { width: 100%; height: auto; aspect-ratio: 1; }
+.hero .portrait__crop { width: 100%; height: 100%; aspect-ratio: 1; }
+.hero .portrait__img { width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; object-position: center; filter: none; }
+
+/* Readable small text */
+.section-index { font-size: 13px; }
+.navbar__link { font-size: 14px; }
+.brand-mark small { font-size: 11px; }
+.section-heading > p, .research-title > p:last-child, .recognition-section__intro > p,
+.about-full-bio p, .insights-intro > p:last-child, .memory-wall__header .lead-copy, .contact-copy > p:not(.section-index) { font-size: 17px; line-height: 1.7; }
+.about-full-bio .about-lead { font-size: clamp(20px, 1.8vw, 24px); line-height: 1.45; }
+.about-path article p, .impact-case__summary, .speaking-grid p, .research-card__summary,
+.speaker-engagement-card__body p, .insights-list small, .memory-card__desc { font-size: 15.5px; line-height: 1.6; }
+.about-path strong, .insights-list h3 { font-size: 19px; }
+.about-path article > span, .insights-list article > span, .insights-list article p,
+.impact-case__number, .impact-case__status, .research-card__status, .research-card__year, .memory-card__badge,
+.research-summary__label, .recognition-frame figcaption span { font-size: 12px; }
+.impact-case__result span, .impact-case__link, .text-link, .btn--small, .research-card__journal, .research-card__journal span,
+.research-card__details dd, .research-card__links a, .research-summary__link small, .speaker-resource-links small,
+.footer__copy, .footer small, .privacy-note, .media-download, .social-links a { font-size: 14px; }
+.research-summary__link strong, .speaker-resource-links strong { font-size: 15.5px; }
+.research-card__details dt { font-size: 12px; }
+.form-row label, .form-consent label { font-size: 14px; }
+.form-row input, .form-row select, .form-row textarea { font-size: 16px; }
+
+/* Section headings use the width they have */
+.about-heading h2, .section-heading h2 { max-width: 20em; font-size: clamp(34px, 3.9vw, 54px); line-height: 1.12; }
+.about-heading { max-width: none; }
+.about-grid { align-items: center; }
+.about-portrait { position: static; }
+.about-full-bio .about-lead { text-transform: none; }
+
+/* Work cards: links line up at the bottom */
+.impact-case { display: flex; flex-direction: column; min-height: 0; }
+.impact-case__brand, .impact-case__photo { width: 100%; height: 220px; }
+.impact-case__photo img { width: 100%; height: 100%; object-fit: cover; }
+.impact-case__photo figcaption { display: none; }
+.impact-case__link { margin-top: auto; padding-top: 22px; color: var(--yellow); text-decoration: underline; text-underline-offset: 5px; }
+
+/* Recognition: words beside the award, not above empty space */
+.recognition-section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: center; gap: clamp(36px, 7vw, 110px); padding: 96px max(24px, calc((100vw - 1200px) / 2)); }
+.recognition-section__intro { display: block; width: auto; max-width: none; margin: 0; }
+.recognition-section__intro > p { max-width: 32em; margin-top: 22px; }
+.recognition-gallery { display: block; width: 100%; max-width: none; margin: 0; }
+.recognition-frame--poster { width: 100%; max-width: 440px; margin: 0 auto; }
+
+/* Speaking */
+.speaking-grid article { min-height: 0; padding-bottom: 28px; }
+.speaking-grid h3 { margin-top: 0; }
+.speaker-bottom { align-items: start; }
+.speaking-enquiry summary { display: flex; align-items: center; gap: 4px 18px; flex-wrap: wrap; cursor: pointer; list-style: none; color: #fff; }
+.speaking-enquiry summary::-webkit-details-marker { display: none; }
+.speaking-enquiry summary span { font: 600 26px/1.2 Fraunces, Georgia, serif; }
+.speaking-enquiry summary small { flex: 1 1 100%; order: 3; color: #b9c6d3; font-size: 15px; }
+.speaking-enquiry summary::after { content: "Open form"; margin-left: auto; padding: 10px 18px; border-radius: 6px; background: var(--yellow); color: var(--navy); font-size: 14px; font-weight: 700; }
+.speaking-enquiry[open] summary::after { content: "Close form"; }
+.speaking-enquiry[open] summary { margin-bottom: 22px; }
+.speaking-enquiry summary:focus-visible { outline: 3px solid var(--teal); outline-offset: 6px; }
+
+/* This link was white on cream */
+.insights-section .btn--outline { color: var(--navy); border-color: var(--navy); background: transparent; }
+.insights-section .btn--outline:hover { color: #fff; background: var(--navy); }
+
+/* Contact */
+.contact-copy h2 { line-height: 1.12; margin-bottom: 22px; }
+.contact-copy > p:not(.section-index) { margin-bottom: 26px; }
+.contact-section .button, .speaking-form__submit { min-height: 50px; justify-content: center; text-align: center; border: 0; border-radius: 6px; font-size: 15px; }
+
+@media (max-width: 760px) {
+  .hero { padding: 100px 24px 56px; background: #f8f7f3; }
+  .hero::after { display: none; }
+  .hero__grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .hero__copy { width: 100%; }
+  .hero__eyebrow { display: flex; flex-wrap: wrap; gap: 6px 10px; color: #526172; font-size: 11px; letter-spacing: .06em; }
+  .hero__title { color: #152b3e; font-size: clamp(36px, 10.4vw, 46px); }
+  .hero__title em { color: #0f766e; }
+  .hero .hero__intro { max-width: none; width: auto; color: #4d5b6a; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; width: 100%; }
+  .hero__actions .btn { flex: 1 1 100%; width: auto; max-width: none; white-space: nowrap; }
+  .hero__actions .btn--outline { color: #152b3e; border-color: #9aa6b2; background: transparent; }
+  .hero .portrait { display: block; max-width: none; height: auto; margin: 0; opacity: 1; }
+  .hero .portrait__stack { display: block; }
+  .about-grid { gap: 28px; }
+  .about-story { padding-top: 0; margin-top: 0; }
+  .recognition-section { grid-template-columns: minmax(0, 1fr); padding: 72px 24px; }
+  .impact-case__brand, .impact-case__photo { height: 170px; }
+  .speaker-engagement-card__body { padding-top: 22px; min-height: 0; justify-content: flex-start; }
+  .speaking-enquiry summary::after { margin-left: 0; order: 4; }
+}
+
+/* Tighter rhythm and last alignments */
+.manifesto, .work-section, .research-section, .speaking-section, .insights-section, .contact-section { padding-top: clamp(64px, 7vw, 100px); padding-bottom: clamp(64px, 7vw, 100px); }
+.speaker-bottom { display: grid; grid-template-columns: minmax(0, 1fr); }
+.speaker-bottom > * { grid-column: auto; grid-row: auto; order: 0; }
+.speaker-resource-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.insights-section .btn--outline { justify-self: start; align-self: start; width: auto; min-height: 46px; padding-inline: 24px; }
+@media (max-width: 760px) { .speaker-resource-links { grid-template-columns: minmax(0, 1fr); } }
+.about-portrait__frame, .about-portrait__frame img { aspect-ratio: 4 / 5; height: auto; object-fit: cover; object-position: center; }
+.contact-photo { display: block; width: 100%; max-width: 480px; height: auto; margin-top: 36px; border-radius: 8px; }
+/* Insights page headings */
+body #hero-title:not(.hero__title) { font-weight: 600; line-height: 1.15; letter-spacing: -.02em; }
+body #browse-title { font-weight: 600; letter-spacing: -.02em; }
