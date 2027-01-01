@@ -33,4 +33,4 @@ export async function loadPosts() {
 }
 
 export const isOpen = () => Boolean(env('RESEND_API_KEY'));
-export const service = () => createService({ store: getStore({ name: 'subscriptions', consistency: 'strong' }), send, loadPosts, site: site(), api: env('URL') });
+export const service = () => createService({ store: getStore({ name: 'subscriptions', consistency: 'strong' }), send, loadPosts, site: site(), api: env('URL'), enquiryTo: env('ENQUIRY_TO') || 'abiodunowolabi2000@gmail.com' });

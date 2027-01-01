@@ -1,6 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { latestPosts, testimonials } from "./homepage-content.mjs";
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const templatePath = resolve(root, "index.template.html");
@@ -20,11 +21,22 @@ for (const [marker, relativePath] of includes) {
     throw new Error(`Fragment path must stay inside the project: ${relativePath}`);
   }
   const fragment = await readFile(fragmentPath, "utf8");
-  html = html.replace(marker, fragment.trim());
+  html = html.replace(marker, () => fragment.trim());
 }
 
 if (includePattern.test(html)) {
   throw new Error("Unresolved fragment include found in generated homepage");
+}
+
+const json = async (path) => JSON.parse(await readFile(resolve(root, path), "utf8"));
+const latest = latestPosts((await json("update/insights/posts.json")).posts);
+for (const [marker, value] of Object.entries({
+  "<!-- latest-date -->": latest.date,
+  "<!-- latest-posts -->": latest.posts,
+  "<!-- testimonials -->": testimonials(await json("update/testimonials.json")),
+})) {
+  if (html.split(marker).length !== 2) throw new Error(`Expected exactly one ${marker} in the homepage`);
+  html = html.replace(marker, () => value);
 }
 
 await writeFile(outputPath, html);

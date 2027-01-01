@@ -1,3 +1,4 @@
+import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -181,6 +182,11 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
    fs.mkdirSync(path.dirname(output),{recursive:true}); fs.writeFileSync(pending,JSON.stringify(clean,null,2)+'\n','utf8');fs.renameSync(pending,output);
    console.log('Merged '+clean.posts.length+' distinct editorial posts.');
   }
-  else build(path.resolve(first||defaultFeed),path.resolve(rest[0]||defaultOutput));
+  else{
+   const out=path.resolve(rest[0]||defaultOutput);
+   build(path.resolve(first||defaultFeed),out);
+   /* The homepage shows the newest posts, so publishing posts refreshes it too. */
+   if(out===defaultOutput)execFileSync(process.execPath,[path.resolve(here,'../build-homepage.mjs')],{stdio:'inherit'});
+  }
  }catch(error){console.error('Archive not changed: '+error.message);process.exitCode=1}
 }

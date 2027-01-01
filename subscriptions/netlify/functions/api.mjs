@@ -2,6 +2,7 @@ import { isOpen, service, site } from '../../lib/live.mjs';
 
 const routes = {
   subscribe: (s, b) => s.subscribe(b),
+  enquiry: (s, b) => s.enquiry(b),
   confirm: (s, b) => s.confirm(b.token),
   preferences: (s, b) => (b.prefs ? s.update(b.token, b.prefs) : s.view(b.token)),
   unsubscribe: (s, b) => s.unsubscribe(b.token),
@@ -18,12 +19,13 @@ export default async req => {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers });
   if (req.method === 'GET' && action === 'unsubscribe' && oneClick) return Response.redirect(`${site()}/subscribe/#manage=${oneClick}`, 302);
   if (req.method !== 'POST' || !Object.hasOwn(routes, action)) return reply({ error: 'Not found.' }, 404);
+  if (!isOpen() && action === 'enquiry') return reply({ error: 'Enquiries are not open yet.' }, 503);
   if (!isOpen() && action === 'subscribe') return reply({ error: 'Email sign-up opens soon. Please check back.' }, 503);
   try {
     let body = { token: oneClick };
     if (!oneClick) {
       const text = await req.text();
-      if (text.length > 5000) return reply({ error: 'Too much text.' }, 413);
+      if (text.length > 8000) return reply({ error: 'Too much text.' }, 413);
       try { body = JSON.parse(text) || {}; } catch { return reply({ error: 'Please fill in the form.' }, 400); }
     }
     return reply(await routes[action](service(), body));

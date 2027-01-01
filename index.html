@@ -78,7 +78,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,100..900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/main.css?v=20270101c">
+  <link rel="stylesheet" href="css/main.css?v=20270101d">
   <script>document.documentElement.className = "js";</script>
 </head>
 <body>
@@ -137,6 +137,41 @@
       </div>
     </figure>
   </div>
+</section>
+    <section class="today" id="today" aria-labelledby="today-title">
+  <div class="today__head">
+    <div>
+      <p class="section-index">DAILY POSTS</p>
+      <h2 id="today-title">Grow a little every day.</h2>
+    </div>
+    <p class="today__date"><time datetime="2027-01-01">Friday, 1 January 2027</time></p>
+  </div>
+  <div class="today__posts">
+    <article class="today__post today__post--thought">
+      <p class="today__label">Thought for the day</p>
+      <h3><a href="insights/#post/2027-01-01-thought">Commit the New Year to God</a></h3>
+      <p class="today__excerpt">A new year does not require a perfect plan.</p>
+    </article>
+    <article class="today__post today__post--health">
+      <p class="today__label">Health</p>
+      <h3><a href="insights/#post/2027-01-01-health">You Can Feel Perfectly Fine and Still Have High Blood Pressure.</a></h3>
+      <p class="today__excerpt">Imagine someone who wakes up, goes to work, eats normally and sleeps peacefully.</p>
+    </article>
+    <article class="today__post today__post--opportunity">
+      <p class="today__label">Opportunity</p>
+      <h3><a href="insights/#post/2027-01-01-opportunity">US$5,000 Seed Capital for African Entrepreneurs</a></h3>
+      <p class="today__excerpt">The Tony Elumelu Foundation has opened applications for its 2027 Entrepreneurship Programme.</p>
+      <p class="today__deadline">Deadline: 1 March 2027, midnight</p>
+    </article>
+  </div>
+  <div class="today__signup">
+    <div>
+      <h3>Get the next three by email</h3>
+      <p>A thought, a health tip and an opportunity, free every morning.</p>
+    </div>
+    <div data-subscribe="quick"><a class="btn btn--primary" href="insights/#subscribe">Subscribe by email</a></div>
+  </div>
+  <a class="text-link today__all" href="insights/">Browse all posts</a>
 </section>
     <section class="manifesto" id="about" aria-labelledby="about-title">
   <p class="section-index">ABOUT</p>
@@ -326,6 +361,7 @@
     </figure>
   </div>
 </section>
+    
     <section class="speaking-section" id="speaking" aria-labelledby="speaking-title">
   <div class="section-heading dark-copy">
     <div>
@@ -376,7 +412,7 @@
 
     <details class="speaking-enquiry">
       <summary><span>Invite me to speak</span><small>Talks, panels, workshops and interviews</small></summary>
-      <p class="speaking-enquiry__intro">Share a few details about your event or media request. Your email app will open with a draft for you to review.</p>
+      <p class="speaking-enquiry__intro">Share a few details about your event or media request. It goes straight to my inbox, and I’ll reply by email.</p>
       <form class="speaking-form" id="speaking-enquiry-form" novalidate>
         <div class="form-row">
           <label for="speaker-name">Name <span aria-hidden="true">*</span></label>
@@ -433,7 +469,7 @@
           <label for="speaker-consent">I consent to this enquiry being used to respond to me.</label>
         </div>
         <p class="form-status speaking-form__status" id="speaking-form-status" role="status" aria-live="polite"></p>
-        <button class="button yellow speaking-form__submit" type="submit">Prepare enquiry email</button>
+        <button class="button yellow speaking-form__submit" type="submit">Send enquiry</button>
       </form>
     </details>
   </div>
@@ -536,5 +572,6 @@
   <p class="footer__copy">&copy; <span data-config="site.year">2027</span> Dr. Emmanuel A. Owolabi. Building solutions for better healthcare in Africa. <a href="#privacy">Privacy</a></p>
 </footer>
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/subscribe.js"></script>
 </body>
 </html>

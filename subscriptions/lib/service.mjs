@@ -2,6 +2,7 @@
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { describe, localDate, nextSlot, readEmail, readPrefs } from './schedule.mjs';
 import { choose, confirmEmail, digestEmail } from './digest.mjs';
+import { enquiryEmail, readEnquiry } from './enquiry.mjs';
 
 const HOUR = 3_600_000;
 const WAIT_FOR_POSTS = 6 * HOUR; // how long a daily email waits when the day's posts are late
@@ -10,7 +11,7 @@ const dueKey = (slot, id) => `due/${new Date(slot).toISOString().slice(0, 16)}/$
 const pick = ({ cats, freq, time, tz, weekday, monthday }) => ({ cats, freq, time, tz, weekday, monthday });
 
 /* store: a strongly consistent Netlify Blobs store. send(message, key) throws {code} when Resend refuses. */
-export function createService({ store, send, loadPosts, site, api, now = Date.now, sleep = ms => new Promise(r => setTimeout(r, ms)), maxConfirmations = 60, log = console.log }) {
+export function createService({ store, send, loadPosts, site, api, now = Date.now, sleep = ms => new Promise(r => setTimeout(r, ms)), maxConfirmations = 60, maxEnquiries = 40, enquiryTo, log = console.log }) {
   let secret;
   async function sign(text) {
     if (!secret) {
@@ -52,6 +53,20 @@ export function createService({ store, send, loadPosts, site, api, now = Date.no
     const payload = Buffer.from(JSON.stringify({ email, prefs, exp: now() + 48 * HOUR })).toString('base64url');
     const link = `${site}/subscribe/#confirm=${payload}.${await sign('confirm:' + payload)}`;
     await send({ to: email, ...confirmEmail({ prefs, link }) }, `confirm/${id}/${today}/${count}`);
+    return { ok: true };
+  }
+
+  /* Passes an enquiry on to Emmanuel. Only a count is kept, never the message. */
+  async function enquiry(input) {
+    if (input?.company) return { ok: true }; // filled in only by bots
+    const form = readEnquiry(input), today = new Date(now()).toISOString().slice(0, 10);
+    const sender = await idOf(form.email), prefix = `enquiry/${today}/`;
+    const keys = (await store.list({ prefix })).blobs.map(b => b.key);
+    if (keys.length >= maxEnquiries || keys.filter(k => k.startsWith(prefix + sender)).length >= 5) reject(429, 'Too many enquiries have been sent today.');
+    // The same enquiry sent twice, such as by a double tap, arrives once.
+    const fingerprint = (await sign('enquiry:' + JSON.stringify(form))).slice(0, 16);
+    await send({ to: enquiryTo, ...enquiryEmail(form, site) }, `enquiry/${today}/${sender}/${fingerprint}`);
+    await store.set(`${prefix}${sender}-${fingerprint}`, '');
     return { ok: true };
   }
 
@@ -153,11 +168,11 @@ export function createService({ store, send, loadPosts, site, api, now = Date.no
 
   async function tidy() {
     const today = new Date(now()).toISOString().slice(0, 10);
-    for (const { key } of (await store.list({ prefix: 'confirm/' })).blobs) if (key.split('/')[1] < today) await store.delete(key);
+    for (const prefix of ['confirm/', 'enquiry/']) for (const { key } of (await store.list({ prefix })).blobs) if (key.split('/')[1] < today) await store.delete(key);
   }
 
   return {
-    subscribe, confirm, unsubscribe, deliver, tidy, due,
+    subscribe, enquiry, confirm, unsubscribe, deliver, tidy, due,
     view: async token => view(await idFrom(token)),
     update: async (token, input) => { const id = await idFrom(token); await change(id, readPrefs(input)); return view(id); },
     jobKey: () => sign('job'),

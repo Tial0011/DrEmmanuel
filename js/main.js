@@ -56,12 +56,14 @@ function initHeroSlideshow() {
   start();
 }
 
-function initContactForm() {
-  const form = $("#collaboration-form");
+/* Both enquiry forms send through the same service as the daily emails, and reach Emmanuel's inbox. */
+function initEnquiryForm(formSelector, statusSelector, kind) {
+  const form = $(formSelector);
   if (!form) return;
 
-  const status = $("#form-status");
-  form.addEventListener("submit", (event) => {
+  const status = $(statusSelector);
+  const button = form.querySelector("[type=submit]");
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
     status.textContent = "";
 
@@ -71,59 +73,24 @@ function initContactForm() {
       return;
     }
 
-    const data = new FormData(form);
-    if (String(data.get("company") || "").trim()) return;
-
-    const subject = `Website enquiry: ${data.get("type")}`;
-    const body = [
-      `Name: ${data.get("name")}`,
-      `Email: ${data.get("email")}`,
-      `Organisation: ${data.get("organisation") || "Not provided"}`,
-      `Enquiry type: ${data.get("type")}`,
-      "",
-      "Message:",
-      String(data.get("message")),
-    ].join("\n");
-
-    status.textContent = `Your email app should now open with this enquiry ready to send. If it does not, write to ${config.site.email}.`;
-    window.location.href = `mailto:${config.site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  });
-}
-
-function initSpeakingForm() {
-  const form = $("#speaking-enquiry-form");
-  if (!form) return;
-
-  const status = $("#speaking-form-status");
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    status.textContent = "";
-
-    if (!form.checkValidity()) {
-      status.textContent = "Please complete the required fields.";
-      form.reportValidity();
-      return;
+    const data = Object.fromEntries(new FormData(form));
+    button.disabled = true;
+    status.textContent = "Sending…";
+    try {
+      const res = await fetch(config.site.enquiryApi, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...data, kind }),
+      });
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(res.status === 400 ? result.error : "");
+      form.reset();
+      status.textContent = `Thank you. Your enquiry has been sent, and the reply will come to ${data.email}.`;
+    } catch (err) {
+      const reason = err instanceof TypeError ? "" : err.message;
+      status.textContent = reason || `Your enquiry could not be sent just now. Please try again, or write to ${config.site.email}.`;
     }
-
-    const data = new FormData(form);
-    if (String(data.get("company") || "").trim()) return;
-
-    const subject = `Speaking and media enquiry: ${data.get("format")}`;
-    const body = [
-      `Name: ${data.get("name")}`,
-      `Email: ${data.get("email")}`,
-      `Organisation or outlet: ${data.get("organisation") || "Not provided"}`,
-      `Event or programme: ${data.get("event") || "Not provided"}`,
-      `Format: ${data.get("format")}`,
-      `Topic: ${data.get("topic")}`,
-      `Proposed date or timeframe: ${data.get("date") || "Not provided"}`,
-      "",
-      "Request:",
-      String(data.get("message")),
-    ].join("\n");
-
-    status.textContent = `Your email app should now open with this enquiry ready to review. If it does not, write to ${config.site.email}.`;
-    window.location.href = `mailto:${config.site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    button.disabled = false;
   });
 }
 
@@ -137,8 +104,8 @@ async function boot() {
     initAnimations();
     initHeroSlideshow();
     initMemoryWall();
-    initContactForm();
-    initSpeakingForm();
+    initEnquiryForm("#collaboration-form", "#form-status", "contact");
+    initEnquiryForm("#speaking-enquiry-form", "#speaking-form-status", "speaking");
 
     // Portrait fallback if the real photo is missing
     const img = $("[data-portrait]");
