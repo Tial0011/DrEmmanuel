@@ -5,6 +5,12 @@ The archive is part of the DrEmmanuel portfolio. The only approved feed source i
 `update/insights/inbox/`. Do not add raw chats, private links, or unapproved
 artwork.
 
+Archive cards and article views use shared category templates for Thoughts,
+Health and Opportunities, so new feed entries reuse their category layout. In
+health posts, a line such as `⚠️ WARNING SIGNS` starts the highlighted warning
+box. In opportunity posts, headings such as `HOW TO APPLY` or `Eligibility`
+start a new section.
+
 ## Validate and preview the initial archive
 
 From the repository root, run:
