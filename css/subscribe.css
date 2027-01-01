@@ -53,6 +53,7 @@
 @media (max-width: 860px) { .subscribe__inner { grid-template-columns: 1fr; } }
 @media (max-width: 560px) {
   .subscribe-options { grid-template-columns: 1fr; }
+  .subscribe-option input[type="checkbox"] + span { justify-content: flex-start; gap: .75rem; padding-inline: 1rem; text-align: left; }
   .subscribe-options--four { grid-template-columns: 1fr 1fr; }
   .subscribe-form .btn { width: 100%; }
 }
