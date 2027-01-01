@@ -2,15 +2,21 @@
    scroll, while CSS handles the actual transitions. */
 export function initAnimations() {
   const revealTargets = [
+    ".manifesto-grid > *",
     ".section-heading",
-    ".about-path article",
-    ".impact-case",
-    ".work-moment",
-    ".research-card",
-    ".recognition-frame",
+    ".platform-card",
+    ".programme-strip",
+    ".research-title, .research-summary, .research-toolbar, .research-results, .research-card",
     ".speaking-grid article",
     ".speaker-engagement-card",
-    ".insights-list article"
+    ".speaker-media-panel, .speaking-enquiry",
+    ".memory-wall__header",
+    ".memory-card",
+    ".memory-cta-strip",
+    ".insights-intro, .insights-list",
+    ".quote-section > *",
+    ".contact-section > *",
+    ".footer > *"
   ].flatMap((selector) => [...document.querySelectorAll(selector)]);
 
   revealTargets.forEach((element, index) => {
@@ -32,6 +38,31 @@ export function initAnimations() {
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -7%" });
     revealTargets.forEach((element) => observer.observe(element));
+
+    const counters = [...document.querySelectorAll("[data-count]")];
+    const countUp = (element) => {
+      const target = Number(element.dataset.count);
+      const duration = 1150;
+      const start = performance.now();
+      const tick = (now) => {
+        const progress = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - progress, 4);
+        element.textContent = String(Math.round(target * eased));
+        if (progress < 1) requestAnimationFrame(tick);
+      };
+      element.textContent = "0";
+      requestAnimationFrame(tick);
+    };
+    if (counters.length) {
+      const counterObserver = new IntersectionObserver((entries, instance) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.querySelectorAll("[data-count]").forEach(countUp);
+          instance.unobserve(entry.target);
+        });
+      }, { threshold: 0.35 });
+      [...new Set(counters.map((counter) => counter.closest(".research-proof")))].filter(Boolean).forEach((block) => counterObserver.observe(block));
+    }
   };
 
   const fonts = document.fonts ? document.fonts.ready : Promise.resolve();

@@ -1,31 +1,72 @@
 <section class="hero" id="home" aria-labelledby="hero-title">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-rail" aria-hidden="true"><span>DR. EMMANUEL A. OWOLABI</span></div>
   <div class="hero__grid">
     <div class="hero__copy">
-      <p class="hero__name">Physician, health innovator and institution builder</p>
-      <h1 class="hero__title" id="hero-title">Building people, institutions and practical solutions for better healthcare in Africa.</h1>
-      <p class="hero__intro">I’m Dr. Emmanuel A. Owolabi, a physician working at the intersection of healthcare innovation, research, education and leadership, turning important ideas into practical work.</p>
-      <div class="hero__actions">
-        <a class="btn btn--primary" href="#work">Explore my work</a>
-        <a class="btn btn--outline" href="#contact">Start a conversation</a>
+      <p class="hero__eyebrow" data-intro style="--i:0"><span>Physician</span><i></i><span>Health innovator</span><i></i><span>Institution builder</span></p>
+
+      <h1 class="display hero__title" id="hero-title" data-intro style="--i:1">
+        <span class="hero-title__phrase">Building people,</span>
+        <span class="hero-title__phrase">institutions and</span>
+        <span class="hero-title__phrase">practical solutions</span>
+        <span class="hero-title__phrase">for <em>better healthcare in Africa.</em></span>
+      </h1>
+
+      <p class="hero__intro lead" data-intro style="--i:2">
+        I’m Dr. Emmanuel A. Owolabi, a physician working at the intersection of healthcare innovation, research, education and leadership, turning important ideas into practical work.
+      </p>
+
+      <div class="hero__actions" data-intro style="--i:3">
+        <a class="btn btn--primary" href="#work">
+          Explore My Work
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="btn btn--outline" href="#contact">
+          Start a Conversation
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <p class="hero__disciplines" data-intro style="--i:4">Medicine <span>·</span> Research <span>·</span> Technology <span>·</span> Mentorship</p>
+      <div class="portrait__mobile-controls" aria-label="Hero slideshow controls">
+        <button type="button" class="is-active" aria-label="Show health training" aria-pressed="true"></button>
+        <button type="button" aria-label="Show community assembly" aria-pressed="false"></button>
+        <button type="button" aria-label="Show innovation workshop" aria-pressed="false"></button>
+        <button type="button" aria-label="Show portrait" aria-pressed="false"></button>
       </div>
     </div>
 
-    <figure class="portrait">
-      <div class="portrait__disc" aria-hidden="true"></div>
-      <img class="portrait__img" data-portrait src="assets/images/portrait-cutout.webp" width="700" height="660" alt="Dr. Emmanuel A. Owolabi smiling in blue medical scrubs, with glasses and a stethoscope" decoding="async" fetchpriority="high">
-      <a class="seal" href="#recognition" aria-label="2026 Diana Award recipient. See the recognition.">
-        <svg viewBox="0 0 160 160" aria-hidden="true">
-          <defs><path id="seal-path" d="M80 80m-57 0a57 57 0 1 1 114 0a57 57 0 1 1 -114 0"/></defs>
-          <circle cx="80" cy="80" r="80"/>
-          <g class="seal__ring"><text><textPath href="#seal-path" textLength="346">Diana Award recipient • Diana Award recipient •</textPath></text></g>
-          <text class="seal__year" x="80" y="92" text-anchor="middle">2026</text>
-        </svg>
-      </a>
+    <figure class="portrait" data-intro style="--i:3">
+      <svg class="portrait__ecg" viewBox="0 0 220 72" role="presentation" aria-hidden="true">
+        <path d="M2 40h28l8-12 9 28 10-48 12 62 10-30h18l7-10 7 16 9-20 8 14h92"/>
+      </svg>
+      <div class="portrait__mobile-slideshow" data-hero-slideshow aria-label="Portrait and impact photo slideshow">
+        <div class="portrait__slides">
+          <img class="portrait__slide is-active" src="assets/images/projects/optimized/mobile/WhatsApp%20Image%202026-10-31%20at%2010.27.02.webp" srcset="assets/images/projects/optimized/mobile/WhatsApp%20Image%202026-10-31%20at%2010.27.02.webp 640w, assets/images/projects/optimized/WhatsApp%20Image%202026-10-31%20at%2010.27.02.webp 1200w" sizes="220vw" alt="Dr. Owolabi facilitating a ViHLERT community health training" fetchpriority="high" decoding="async">
+          <img class="portrait__slide" src="assets/images/projects/optimized/mobile/IMG_6795.JPG.webp" srcset="assets/images/projects/optimized/mobile/IMG_6795.JPG.webp 640w, assets/images/projects/optimized/IMG_6795.JPG.webp 1200w" sizes="220vw" alt="Dr. Owolabi speaking at the Babcock medical community assembly" loading="lazy" decoding="async">
+          <img class="portrait__slide" src="assets/images/projects/optimized/mobile/3ED56C6F-1A6E-49D2-B97B-795467A6EC87.JPG.webp" srcset="assets/images/projects/optimized/mobile/3ED56C6F-1A6E-49D2-B97B-795467A6EC87.JPG.webp 640w, assets/images/projects/optimized/3ED56C6F-1A6E-49D2-B97B-795467A6EC87.JPG.webp 1200w" sizes="220vw" alt="Dr. Owolabi at the Harvard Health Systems Innovation Lab Hackathon" loading="lazy" decoding="async">
+          <img class="portrait__slide portrait__slide--portrait" src="assets/images/portrait.jpg" alt="Dr. Emmanuel A. Owolabi smiling in blue medical scrubs" loading="lazy" decoding="async">
+        </div>
+        <div class="portrait__slideshow-copy">
+          <span>Current focus</span>
+          <strong>Better health through people and systems</strong>
+        </div>
+        <div class="portrait__accent-line" aria-hidden="true"></div>
+      </div>
+      <div class="portrait__stack">
+        <div class="portrait__crop">
+          <img class="portrait__img" data-portrait src="assets/images/portrait.jpg" width="700" height="698" alt="Dr. Emmanuel A. Owolabi smiling in blue medical scrubs, with glasses and a stethoscope" decoding="async" fetchpriority="high">
+        </div>
+      </div>
+      <figcaption class="focus-card">
+        <p class="focus-card__title">Current focus</p>
+        <p class="focus-card__text">Healthcare innovation, research capacity and emerging leaders</p>
+      </figcaption>
     </figure>
   </div>
+  <nav class="audience-paths" aria-label="Explore ways to work with Dr. Owolabi" data-intro style="--i:4">
+    <a href="#research"><span>01</span><div><strong>Research &amp; Institutions</strong><small>Explore research, education and programme collaborations.</small></div><b aria-hidden="true">↗</b></a>
+    <a href="#work"><span>02</span><div><strong>Healthcare Innovation</strong><small>Explore practical digital-health and systems-building work.</small></div><b aria-hidden="true">↗</b></a>
+    <a href="#speaking"><span>03</span><div><strong>Speaking &amp; Media</strong><small>Invite me to contribute to conversations that move ideas into action.</small></div><b aria-hidden="true">↗</b></a>
+  </nav>
 </section>
-<nav class="audience-paths" aria-label="Explore ways to work with Dr. Owolabi">
-  <a href="#research"><strong>Research &amp; institutions</strong><small>Explore research, education and programme collaborations.</small><b aria-hidden="true">→</b></a>
-  <a href="#work"><strong>Healthcare innovation</strong><small>Explore practical digital-health and systems-building work.</small><b aria-hidden="true">→</b></a>
-  <a href="#speaking"><strong>Speaking &amp; media</strong><small>Invite me to contribute to conversations that move ideas into action.</small><b aria-hidden="true">→</b></a>
-</nav>

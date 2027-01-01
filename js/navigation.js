@@ -16,8 +16,9 @@ export function initNavigation() {
     el.setAttribute("href", `#${config.navCta.target}`);
   });
 
-  // Reading progress
+  // Scrolled state
   const onScroll = () => {
+    navbar.classList.toggle("is-scrolled", window.scrollY > 24);
     const scrollable = document.documentElement.scrollHeight - window.innerHeight;
     const progress = scrollable > 0 ? Math.min(100, (window.scrollY / scrollable) * 100) : 0;
     document.documentElement.style.setProperty("--scroll-progress", `${progress}%`);
@@ -38,7 +39,7 @@ export function initNavigation() {
   toggle.addEventListener("click", () => setOpen(!menu.classList.contains("is-open")));
   menu.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
-  window.matchMedia("(min-width: 1141px)").addEventListener("change", (e) => e.matches && setOpen(false));
+  window.matchMedia("(min-width: 960px)").addEventListener("change", (e) => e.matches && setOpen(false));
 
   // Scroll-spy
   const links = $$("[data-target]");
