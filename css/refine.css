@@ -111,3 +111,5 @@
 /* Insights page headings */
 body #hero-title:not(.hero__title) { font-weight: 600; line-height: 1.15; letter-spacing: -.02em; }
 body #browse-title { font-weight: 600; letter-spacing: -.02em; }
+.insights-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+.insights-actions > * { margin: 0; }
