@@ -36,11 +36,12 @@
  <div class="insights-toolbar">
   <div class="wrap insights-controls">
    <div class="filters" role="group" aria-label="Filter posts by topic"><button class="filter" type="button" data-filter="all" aria-pressed="true">All</button><button class="filter" type="button" data-filter="thought" aria-pressed="false">Thought for the Day</button><button class="filter" type="button" data-filter="health" aria-pressed="false">Health</button><button class="filter" type="button" data-filter="opportunity" aria-pressed="false">Opportunity</button></div>
-   <div class="archive-tools"><label class="search-label" for="post-search">Search the archive</label><div class="search-fields"><input id="post-search" type="search" placeholder="Search insights" autocomplete="off"><button type="button" id="clear-search" hidden>Clear</button></div></div>
+   <label class="mobile-filter" for="filter-select"><span class="mobile-filter__label">Browse topics</span><select id="filter-select"><option value="all">All categories</option><option value="thought">Thought for the Day</option><option value="health">Health</option><option value="opportunity">Opportunity</option></select></label>
   </div>
  </div>
  <section class="wrap browse" aria-labelledby="browse-title">
-  <div class="browse-head"><div><h2 id="browse-title" tabindex="-1">Browse the archive</h2><p class="date-note">All dates in WAT.</p></div><p id="result-count" class="count visually-hidden" role="status" aria-live="polite"></p></div>
+  <h2 id="browse-title" class="visually-hidden">Browse the archive</h2>
+  <p id="result-count" class="count visually-hidden" role="status" aria-live="polite"></p>
   <nav id="month-jumps" class="months" aria-label="Jump to a month" hidden></nav>
   <div id="cards" class="archive"></div>
   <div class="series" aria-label="Portfolio editorial series"><strong>From the portfolio</strong><ul><li>The African Health Fix</li><li>Research to Reality</li><li>Beyond the White Coat</li></ul></div>
@@ -67,14 +68,25 @@
 "use strict";
 const postData=JSON.parse(document.getElementById("post-data").textContent);
 const labels={thought:"Thought for the Day",health:"Health",opportunity:"Opportunity"};const rank={thought:0,health:1,opportunity:2};
-const state={filter:"all",query:"",current:null,returnTo:null};
-const cards=document.getElementById("cards"),index=document.getElementById("index-view"),reader=document.getElementById("article-view"),buttons=[...document.querySelectorAll("[data-filter]")],search=document.getElementById("post-search"),clearSearch=document.getElementById("clear-search"),monthJumps=document.getElementById("month-jumps");
+const state={filter:"all",month:"all",current:null,returnTo:null};
+const cards=document.getElementById("cards"),index=document.getElementById("index-view"),reader=document.getElementById("article-view"),buttons=[...document.querySelectorAll("[data-filter]")],filterSelect=document.getElementById("filter-select"),monthJumps=document.getElementById("month-jumps");
 const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
 const articleHash=p=>"#post/"+encodeURIComponent(p.id);
+const titleStopWords=new Set("a an and are as at be by for from in into is it of on or the to with until what who how which up".split(" "));
+function appendTitle(container,title,id){
+ const parts=title.split(/(\s+)/);
+ let highlighted=parts.findIndex(part=>{if(!/[\p{L}]/u.test(part))return false;const word=part.toLowerCase().replace(/^[^\p{L}]+|[^\p{L}]+$/gu,"");return word&&!titleStopWords.has(word)});
+ if(highlighted<0)highlighted=parts.findIndex(part=>/[\p{L}]/u.test(part));
+ let hash=0;for(const character of id)hash=(hash*31+character.charCodeAt(0))>>>0;
+ for(let i=0;i<parts.length;i++){
+  if(i===highlighted)container.append(make("span","title-accent title-accent--"+String(hash%12+1).padStart(2,"0"),parts[i]));
+  else container.append(document.createTextNode(parts[i]));
+ }
+}
 function meta(p){const d=make("p","meta");d.append(make("span","tag tag-"+p.category,labels[p.category]));if(p.series)d.append(make("span","tag tag-series",p.series));const t=make("time","",new Intl.DateTimeFormat("en-NG",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}).format(new Date(p.date+"T00:00:00Z")));t.dateTime=p.date;d.append(t);return d}
 function deadline(p){if(p.category!=="opportunity")return null;if(!p.deadline||!p.deadlineLabel){const d=make("p","deadline","Deadline not verified. Confirm dates at the official source.");d.dataset.status="unverified";return d}const statedClosed=/\bclosed\b/i.test(p.deadlineLabel),closed=Date.now()>=Date.parse(p.deadline)||statedClosed;const label=statedClosed?p.deadlineLabel:closed?"Closed — deadline passed: "+p.deadlineLabel:"Apply by "+p.deadlineLabel;const d=make("p","deadline",label);d.dataset.status=closed?"closed":"upcoming";return d}
 function art(p){if(!p.image)return null;const img=make("img","post-image");img.src=p.image.src;img.alt=p.image.alt;img.loading="lazy";img.decoding="async";return img}
-function titleLink(p){const a=make("a","",p.title);a.href=articleHash(p);a.dataset.open=p.id;return a}
+function titleLink(p){const a=make("a");appendTitle(a,p.title,p.id);a.href=articleHash(p);a.dataset.open=p.id;return a}
 const dateFmt=(value,options)=>new Intl.DateTimeFormat("en-NG",{timeZone:"UTC",...options}).format(new Date(value+"T00:00:00Z"));
 function postCard(p){const card=make("article","card"),copy=make("div","card-copy"),h=make("h5");card.classList.add("card--"+p.category);h.append(titleLink(p));copy.append(meta(p),h);if(p.excerpt)copy.append(make("p","excerpt",p.excerpt));const due=deadline(p);if(due){if(due.dataset.status==="closed")card.classList.add("card--closed");copy.append(due)}const read=make("a","read","Read post");read.href=articleHash(p);read.dataset.open=p.id;read.setAttribute("aria-label","Read post: "+p.title);copy.append(read);const image=art(p);if(image){card.classList.add("card--with-image");card.append(image)}card.append(copy);return card}
 function appendHealthBody(post,text){
@@ -121,18 +133,25 @@ function opportunityStatus(post,status,reminder){
  return panel;
 }
 function renderCards(){
- const searchTerms=state.query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
- const posts=postData.filter(p=>{
-  if(state.filter!=="all"&&p.category!==state.filter)return false;
-  const searchable=[p.title,p.excerpt,p.series,labels[p.category],...p.body,...p.links.flatMap(x=>[x.label,x.href])].join(" ").toLocaleLowerCase();
-  return searchTerms.every(term=>searchable.includes(term));
- }).sort((a,b)=>b.date.localeCompare(a.date)||rank[a.category]-rank[b.category]);
- cards.replaceChildren();monthJumps.replaceChildren();clearSearch.hidden=!state.query;for(const b of buttons)b.setAttribute("aria-pressed",String(b.dataset.filter===state.filter));document.getElementById("result-count").textContent=posts.length===1?"1 post":posts.length+" posts";monthJumps.hidden=new Set(posts.map(p=>p.date.slice(0,7))).size<2;
+ const matchingPosts=postData.filter(p=>state.filter==="all"||p.category===state.filter).sort((a,b)=>b.date.localeCompare(a.date)||rank[a.category]-rank[b.category]);
+ const availableMonths=[...new Set(matchingPosts.map(p=>p.date.slice(0,7)))];
+ if(state.month!=="all"&&!availableMonths.includes(state.month))state.month="all";
+ const posts=state.month==="all"?matchingPosts:matchingPosts.filter(p=>p.date.slice(0,7)===state.month);
+ cards.replaceChildren();monthJumps.replaceChildren();for(const b of buttons)b.setAttribute("aria-pressed",String(b.dataset.filter===state.filter));filterSelect.value=state.filter;document.getElementById("result-count").textContent=posts.length===1?"1 post":posts.length+" posts";monthJumps.hidden=availableMonths.length<2;
+ if(!monthJumps.hidden){
+  const all=make("button","month-jump month-jump--all","All months");all.type="button";all.dataset.month="all";all.setAttribute("aria-pressed",String(state.month==="all"));monthJumps.append(all);
+  let navYear="",navYearGroup,navYearLinks;
+  for(const month of availableMonths){
+   const year=month.slice(0,4);
+   if(year!==navYear){navYear=year;navYearGroup=make("div","month-year");navYearGroup.dataset.year=year;navYearGroup.setAttribute("role","group");navYearGroup.setAttribute("aria-label",year);navYearGroup.append(make("span","month-year__title",year));navYearLinks=make("div","month-year__links");navYearGroup.append(navYearLinks);monthJumps.append(navYearGroup)}
+   const button=make("button","month-jump",dateFmt(month+"-01",{month:"long"}));button.type="button";button.dataset.month=month;button.setAttribute("aria-pressed",String(state.month===month));navYearLinks.append(button);
+  }
+ }
  if(!posts.length){const empty=make("div","empty");empty.append(make("h3","",postData.length?"No matching posts":"No archive posts yet"),make("p","",postData.length?"Try a different search or category.":"Curated editorial posts will appear here after review."));cards.append(empty);return}
- let currentMonth="",currentDate="",monthSection,dayCards,yearGroup,yearLinks;
+ let currentMonth="",currentDate="",monthSection,dayCards;
  for(const p of posts){
   const month=p.date.slice(0,7);
-  if(month!==currentMonth){currentMonth=month;currentDate="";monthSection=make("section","month-group");const heading=make("h3","month-title",dateFmt(month+"-01",{month:"long",year:"numeric"}));heading.id="month-"+month;monthSection.setAttribute("aria-labelledby",heading.id);monthSection.append(heading);cards.append(monthSection);const year=month.slice(0,4);if(!yearGroup||yearGroup.dataset.year!==year){yearGroup=make("div","month-year");yearGroup.dataset.year=year;yearGroup.setAttribute("role","group");yearGroup.setAttribute("aria-label",year);yearGroup.append(make("span","month-year__title",year));yearLinks=make("div","month-year__links");yearGroup.append(yearLinks);monthJumps.append(yearGroup)}const jump=make("a","",dateFmt(month+"-01",{month:"long"}));jump.href="#"+heading.id;yearLinks.append(jump)}
+  if(month!==currentMonth){currentMonth=month;currentDate="";monthSection=make("section","month-group");const heading=make("h3","month-title",dateFmt(month+"-01",{month:"long",year:"numeric"}));heading.classList.add("month-title--"+month.slice(5,7));heading.id="month-"+month;monthSection.setAttribute("aria-labelledby",heading.id);monthSection.append(heading);cards.append(monthSection)}
   if(p.date!==currentDate){currentDate=p.date;const day=make("section","day-group");const heading=make("h4","day-title",dateFmt(p.date,{weekday:"long",day:"numeric",month:"long"}));heading.id="date-"+p.date;day.setAttribute("aria-labelledby",heading.id);dayCards=make("div","cards");day.append(heading,dayCards);monthSection.append(day)}
   dayCards.append(postCard(p));dayCards.dataset.layout=dayCards.children.length===1?"single":"grid";
  }
@@ -142,7 +161,7 @@ function renderArticle(post){
  const isHealth=post.category==="health";
  const isOpportunity=post.category==="opportunity";
  const root=make("article",isThought?"article article--thought":isHealth?"article article--health":isOpportunity?"article article--opportunity":"article");
- const h=make("h1","",post.title);h.tabIndex=-1;
+ const h=make("h1");appendTitle(h,post.title,post.id);h.tabIndex=-1;
  const text=make("div","text");
  if(isHealth)appendHealthBody(post,text);else if(isOpportunity)appendOpportunityBody(post,text);else for(const paragraph of post.body)text.append(make("p","",paragraph));
  if(post.links.length){
@@ -169,7 +188,7 @@ function renderArticle(post){
  }else root.append(text);
  reader.replaceChildren(root);return h;
 }
-function route({moveFocus=false}={}){let id="";try{if(location.hash.startsWith("#post/"))id=decodeURIComponent(location.hash.slice(6))}catch{}const post=postData.find(p=>p.id===id);if(post){index.hidden=true;reader.hidden=false;state.current=id;document.title=post.title+" | Insights";const h=renderArticle(post);if(moveFocus){window.scrollTo(0,0);h.focus({preventScroll:true})}}else{const was=state.current;reader.hidden=true;index.hidden=false;state.current=null;document.title="Insights | Dr. Emmanuel A. Owolabi";if(moveFocus&&was){const target=[...cards.querySelectorAll("[data-open]")].find(a=>a.dataset.open===state.returnTo)||document.getElementById("browse-title");target.focus()}}}
+function route({moveFocus=false}={}){let id="";try{if(location.hash.startsWith("#post/"))id=decodeURIComponent(location.hash.slice(6))}catch{}const post=postData.find(p=>p.id===id);if(post){index.hidden=true;reader.hidden=false;state.current=id;document.title=post.title+" | Insights";const h=renderArticle(post);if(moveFocus){window.scrollTo(0,0);h.focus({preventScroll:true})}}else{const was=state.current;reader.hidden=true;index.hidden=false;state.current=null;document.title="Insights | Dr. Emmanuel A. Owolabi";if(moveFocus&&was){const target=[...cards.querySelectorAll("[data-open]")].find(a=>a.dataset.open===state.returnTo)||(filterSelect.getClientRects().length?filterSelect:buttons[0]);target.focus()}}}
 function ensureArchiveBackEntry(){
  if(!location.hash.startsWith("#post/")||(history.state&&history.state.insightsView==="article"))return;
  const articleUrl=location.href;
@@ -177,8 +196,8 @@ function ensureArchiveBackEntry(){
  history.pushState({insightsView:"article"},"",articleUrl);
 }
 for(const b of buttons)b.addEventListener("click",()=>{state.filter=b.dataset.filter;renderCards()});
-search.addEventListener("input",()=>{state.query=search.value;renderCards()});
-clearSearch.addEventListener("click",()=>{search.value="";state.query="";renderCards();search.focus()});
+filterSelect.addEventListener("change",()=>{state.filter=filterSelect.value;renderCards()});
+monthJumps.addEventListener("click",e=>{const button=e.target.closest("button[data-month]");if(!button)return;state.month=button.dataset.month;renderCards();const selected=[...monthJumps.querySelectorAll("button[data-month]")].find(item=>item.dataset.month===state.month);if(selected)selected.focus({preventScroll:true})});
 document.addEventListener("click",e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest("a[data-open]");if(a)state.returnTo=a.dataset.open});
 window.addEventListener("hashchange",()=>route({moveFocus:true}));renderCards();ensureArchiveBackEntry();route();
 </script>
