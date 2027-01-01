@@ -146,3 +146,13 @@ async function managePage(root) {
 
 for (const root of document.querySelectorAll("[data-subscribe]")) (root.dataset.subscribe === "manage" ? managePage : signUp)(root);
 if (document.querySelector("[data-subscribe=manage]")) addEventListener("hashchange", () => { if (/^#(confirm|manage)=/.test(location.hash)) location.reload(); });
+
+/* On Insights the form is folded away. Links to #subscribe open it. */
+const fold = document.querySelector("details#subscribe");
+if (fold) {
+  const label = fold.querySelector(".subscribe__open");
+  const reveal = () => { if (location.hash === "#subscribe") { fold.open = true; fold.scrollIntoView(); } };
+  fold.addEventListener("toggle", () => { label.textContent = fold.open ? "Close" : "Subscribe"; });
+  addEventListener("hashchange", reveal);
+  reveal();
+}

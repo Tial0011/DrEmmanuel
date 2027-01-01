@@ -17,10 +17,19 @@ async function send({ to, ...message }, key) {
   throw Object.assign(new Error(`Resend: ${error.message || res.status}`), { code: error.name || 'mail_error', status: res.status, mail: true });
 }
 
-async function loadPosts() {
-  const res = await fetch(site() + '/update/insights/posts.json', { cache: 'no-store', signal: AbortSignal.timeout(20_000) });
-  if (!res.ok) throw new Error('Could not read the posts: ' + res.status);
-  return (await res.json()).posts;
+const read = async path => {
+  const res = await fetch(site() + path, { cache: 'no-store', signal: AbortSignal.timeout(20_000) });
+  if (!res.ok) throw new Error(`Could not read ${path}: ${res.status}`);
+  return res.text();
+};
+/* The Insights page holds the posts with their titles as readers see them. The feed is the fallback. */
+export async function loadPosts() {
+  try {
+    const data = (await read('/insights/')).match(/<script type="application\/json" id="post-data">([\s\S]*?)<\/script>/);
+    const posts = JSON.parse(data[1]);
+    if (Array.isArray(posts) && posts.length) return posts;
+  } catch (e) { console.warn('Using posts.json instead of the Insights page:', e.message); }
+  return JSON.parse(await read('/update/insights/posts.json')).posts;
 }
 
 export const isOpen = () => Boolean(env('RESEND_API_KEY'));

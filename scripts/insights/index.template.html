@@ -24,7 +24,7 @@
  
 .archive-tools{margin-bottom:1.4rem;max-width:35rem}.search-label{display:block;font-size:.91rem;font-weight:730;margin-bottom:.38rem}.search-fields{display:flex;gap:.6rem;align-items:stretch}.search-fields input{min-width:0;flex:1;min-height:2.85rem;padding:.58rem .85rem;border:1px solid #9eb4b0;border-radius:.4rem;background:#fff;font:inherit;color:var(--ink)}.search-fields input:focus-visible{outline:3px solid #ad601f;outline-offset:3px}.search-fields button{border:1px solid #9eb4b0;border-radius:.4rem;background:white;color:var(--teal);padding:.3rem .8rem;cursor:pointer;font-weight:700}.months{display:flex;flex-wrap:wrap;gap:.45rem .85rem;margin:-.35rem 0 1.3rem;padding:.7rem 0;border-block:1px solid var(--line)}.months a{font-size:.87rem;font-weight:680;color:var(--teal);text-underline-offset:.2em}.month-group+ .month-group{margin-top:2.65rem}.month-title{font:400 2.3rem/1.08 var(--serif);margin:.25rem 0 .92rem;scroll-margin:.7rem;color:var(--ink)}.day-group+ .day-group{margin-top:1.72rem}.day-title{font-size:.91rem;letter-spacing:.04em;font-weight:720;color:var(--muted);margin:0 0 .52rem}.day-group .card h5{font-size:clamp(1.5rem,2.25vw,2.05rem)}.post-image{display:block;width:100%;aspect-ratio:16/8;object-fit:cover;background:#e8eef4}.article .post-image{margin-top:1.5rem;border-radius:.85rem;aspect-ratio:auto;max-height:40rem;object-fit:contain}
 </style>
-<link rel="stylesheet" href="../css/insights.css">
+<link rel="stylesheet" href="../css/insights.css?v=20270101">
 <link rel="stylesheet" href="../css/subscribe.css">
 </head>
 <body>
@@ -44,31 +44,52 @@
 </nav>
 <main id="main">
 <div id="index-view">
- <section class="hero" aria-labelledby="hero-title">
-  <div class="wrap hero-inner"><p class="eyebrow">Thoughts · Health · Opportunity</p><h1 id="hero-title">Insights</h1><p class="intro">Thoughts for the day, useful health information and opportunities—collected in one searchable archive.</p></div>
- </section>
- <section class="subscribe" id="subscribe" aria-labelledby="subscribe-title">
+ <h1 id="insights-title" class="visually-hidden">Insights</h1>
+ <div class="insights-toolbar">
+  <div class="wrap insights-controls">
+   <div class="filters" role="group" aria-label="Filter posts by topic"><button class="filter" type="button" data-filter="all" aria-pressed="true">All</button><button class="filter" type="button" data-filter="thought" aria-pressed="false">Thought for the Day</button><button class="filter" type="button" data-filter="health" aria-pressed="false">Health</button><button class="filter" type="button" data-filter="opportunity" aria-pressed="false">Opportunity</button></div>
+   <details class="mobile-filter">
+    <summary class="mobile-filter__summary"><span class="mobile-filter__label">Browse topics</span><span class="mobile-filter__selected" id="mobile-filter-selected">All categories</span><span class="mobile-filter__chevron" aria-hidden="true"></span></summary>
+    <div class="mobile-filter__menu" role="group" aria-label="Filter posts by topic">
+     <p class="mobile-filter__menu-title">Explore the archive</p>
+     <button class="mobile-filter__option" type="button" data-mobile-filter="all" aria-pressed="true"><span class="mobile-filter__marker mobile-filter__marker--all" aria-hidden="true"></span><span class="mobile-filter__option-copy"><strong>All categories</strong><small>Every insight in one place</small></span><span class="mobile-filter__check" aria-hidden="true">✓</span></button>
+     <button class="mobile-filter__option" type="button" data-mobile-filter="thought" aria-pressed="false"><span class="mobile-filter__marker mobile-filter__marker--thought" aria-hidden="true"></span><span class="mobile-filter__option-copy"><strong>Thought for the Day</strong><small>Reflection and encouragement</small></span><span class="mobile-filter__check" aria-hidden="true">✓</span></button>
+     <button class="mobile-filter__option" type="button" data-mobile-filter="health" aria-pressed="false"><span class="mobile-filter__marker mobile-filter__marker--health" aria-hidden="true"></span><span class="mobile-filter__option-copy"><strong>Health</strong><small>Useful health guidance</small></span><span class="mobile-filter__check" aria-hidden="true">✓</span></button>
+     <button class="mobile-filter__option" type="button" data-mobile-filter="opportunity" aria-pressed="false"><span class="mobile-filter__marker mobile-filter__marker--opportunity" aria-hidden="true"></span><span class="mobile-filter__option-copy"><strong>Opportunity</strong><small>Funding and career openings</small></span><span class="mobile-filter__check" aria-hidden="true">✓</span></button>
+    </div>
+   </details>
+   <div class="insights-search" role="search"><label class="visually-hidden" for="post-search">Search insights</label><input id="post-search" type="search" placeholder="Search posts" autocomplete="off"><button type="button" id="clear-search" hidden>Clear</button></div>
+  </div>
+ </div>
+ <details class="subscribe subscribe--fold" id="subscribe">
+  <summary class="subscribe__bar"><span class="wrap"><span class="subscribe__lead"><strong>Grow a little every day.</strong> Get these posts by email, when you want them.</span><span class="subscribe__open">Subscribe</span></span></summary>
   <div class="wrap subscribe__inner">
-   <div class="subscribe__copy"><h2 id="subscribe-title">Grow a little every day</h2><p>Get a thought to start your day, health information you can use, and open opportunities with their deadlines. Choose what you want and when it reaches your inbox.</p></div>
+   <div class="subscribe__copy"><h2>Choose your posts</h2><p>Get a thought to start your day, health information you can use, and open opportunities with their deadlines, at the time you choose.</p></div>
    <div data-subscribe="new"><noscript><p>Enable JavaScript to subscribe by email.</p></noscript></div>
   </div>
- </section>
+ </details>
  <section class="wrap browse" aria-labelledby="browse-title">
-  <div class="browse-head"><div><p class="eyebrow">Browse the archive</p><h2 id="browse-title" tabindex="-1">Posts by date</h2><p class="date-note">Edition dates are shown in West Africa Time (WAT).</p></div><p id="result-count" class="count" role="status" aria-live="polite"></p></div>
-  <div class="filters" role="group" aria-label="Filter posts by topic"><button class="filter" type="button" data-filter="all" aria-pressed="true">All</button><button class="filter" type="button" data-filter="thought" aria-pressed="false">Thought for the Day</button><button class="filter" type="button" data-filter="health" aria-pressed="false">Health</button><button class="filter" type="button" data-filter="opportunity" aria-pressed="false">Opportunity</button></div>
-  <div class="archive-tools"><label class="search-label" for="post-search">Search the archive</label><div class="search-fields"><input id="post-search" type="search" placeholder="Search titles and posts" autocomplete="off"><button type="button" id="clear-search" hidden>Clear</button></div></div>
+  <h2 id="browse-title" class="visually-hidden">Browse the archive</h2>
+  <p id="result-count" class="count visually-hidden" role="status" aria-live="polite"></p>
   <nav id="month-jumps" class="months" aria-label="Jump to a month" hidden></nav>
   <div id="cards" class="archive"></div>
   <div class="series" aria-label="Portfolio editorial series"><strong>From the portfolio</strong><ul><li>The African Health Fix</li><li>Research to Reality</li><li>Beyond the White Coat</li></ul></div>
-  <noscript><p class="empty">Enable JavaScript to search and filter the Insights archive.</p></noscript>
+  <noscript><p class="empty">Enable JavaScript to browse, search and filter the Insights archive.</p></noscript>
  </section>
 </div>
 <div id="article-view" hidden></div>
 </main>
 <footer class="footer">
- <div class="footer__brand"><span aria-hidden="true">EAO</span><p><strong>Dr. Emmanuel A. Owolabi</strong><small>Physician · Health Innovator · Institution Builder</small></p></div>
- <nav class="footer__socials" aria-label="Social links"><a href="https://x.com/_emmaco4real_" target="_blank" rel="noopener noreferrer" aria-label="Dr. Owolabi on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.7 3H22l-7.2 8.2L23.3 21H16.6l-5.2-6.8L5.5 21H2.2l7.7-8.8L1.7 3h6.9l4.7 6.2L18.7 3Zm-1.2 16h1.8L7.6 4.9H5.7L17.5 19Z"/></svg></a><a href="https://www.instagram.com/_emmaco4real_/" target="_blank" rel="noopener noreferrer" aria-label="Dr. Owolabi on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.linkedin.com/in/emmaco4real" target="_blank" rel="noopener noreferrer" aria-label="Dr. Owolabi on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 8.3H2.7V21h3.5V8.3ZM4.5 3A2.1 2.1 0 1 0 4.5 7a2.1 2.1 0 0 0 0-4ZM21.3 13.7c0-3.8-2-5.6-4.7-5.6-2.2 0-3.2 1.2-3.7 2v-1.8H9.4V21h3.5v-6.3c0-1.7.3-3.3 2.4-3.3 2.1 0 2.1 1.9 2.1 3.4V21H21v-7.3h.3Z"/></svg></a></nav>
- <p class="footer__copy">&copy; 2026 Dr. Emmanuel A. Owolabi. Building solutions for better healthcare in Africa. <a href="../index.html#contact">Contact</a></p>
+ <div class="footer__brand">
+  <span aria-hidden="true">EAO</span>
+  <p><strong>Dr. Emmanuel A. Owolabi</strong><small>Physician · Health Innovator · Institution Builder</small></p>
+ </div>
+ <nav class="footer__socials" aria-label="Social links">
+  <a href="https://x.com/_emmaco4real_" target="_blank" rel="noreferrer" aria-label="Dr. Owolabi on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.7 3H22l-7.2 8.2L23.3 21H16.6l-5.2-6.8L5.5 21H2.2l7.7-8.8L1.7 3h6.9l4.7 6.2L18.7 3Zm-1.2 16h1.8L7.6 4.9H5.7L17.5 19Z"/></svg></a>
+  <a href="https://www.instagram.com/_emmaco4real_/" target="_blank" rel="noreferrer" aria-label="Dr. Owolabi on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+  <a href="https://www.linkedin.com/in/emmaco4real" target="_blank" rel="noreferrer" aria-label="Dr. Owolabi on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 8.3H2.7V21h3.5V8.3ZM4.5 3A2.1 2.1 0 1 0 4.5 7a2.1 2.1 0 0 0 0-4ZM21.3 13.7c0-3.8-2-5.6-4.7-5.6-2.2 0-3.2 1.2-3.7 2v-1.8H9.4V21h3.5v-6.3c0-1.7.3-3.3 2.4-3.3 2.1 0 2.1 1.9 2.1 3.4V21H21v-7.3h.3Z"/></svg></a>
+ </nav>
+ <p class="footer__copy">&copy; 2026 Dr. Emmanuel A. Owolabi. Building solutions for better healthcare in Africa. <a href="../index.html#privacy">Privacy</a></p>
 </footer>
 <!-- Build from a curated posts.json file. See README. -->
 <script type="application/json" id="post-data">__INSIGHTS_POST_DATA__</script>
@@ -76,8 +97,8 @@
 "use strict";
 const postData=JSON.parse(document.getElementById("post-data").textContent);
 const labels={thought:"Thought for the Day",health:"Health",opportunity:"Opportunity"};const rank={thought:0,health:1,opportunity:2};
-const state={filter:"all",query:"",current:null,returnTo:null};
-const cards=document.getElementById("cards"),index=document.getElementById("index-view"),reader=document.getElementById("article-view"),buttons=[...document.querySelectorAll("[data-filter]")],search=document.getElementById("post-search"),clearSearch=document.getElementById("clear-search"),monthJumps=document.getElementById("month-jumps");
+const state={filter:"all",query:"",month:"all",current:null,returnTo:null};
+const cards=document.getElementById("cards"),index=document.getElementById("index-view"),reader=document.getElementById("article-view"),buttons=[...document.querySelectorAll("[data-filter]")],mobileFilter=document.querySelector(".mobile-filter"),mobileFilterSummary=mobileFilter.querySelector("summary"),mobileFilterSelected=document.getElementById("mobile-filter-selected"),mobileFilterOptions=[...mobileFilter.querySelectorAll("[data-mobile-filter]")],monthJumps=document.getElementById("month-jumps"),search=document.getElementById("post-search"),clearSearch=document.getElementById("clear-search"),resultCount=document.getElementById("result-count");
 const navToggle=document.querySelector(".navbar__toggle"),mobileMenu=document.getElementById("mobile-menu");
 function setMenuOpen(open){navToggle.setAttribute("aria-expanded",String(open));navToggle.setAttribute("aria-label",open?"Close menu":"Open menu");document.querySelector(".navbar").classList.toggle("is-open",open);mobileMenu.classList.toggle("is-open",open);document.body.style.overflow=open?"hidden":""}
 navToggle.addEventListener("click",()=>setMenuOpen(navToggle.getAttribute("aria-expanded")!=="true"));
@@ -91,31 +112,140 @@ function deadline(p){if(p.category!=="opportunity")return null;if(!p.deadline||!
 function art(p){if(!p.image)return null;const img=make("img","post-image");img.src=p.image.src;img.alt=p.image.alt;img.loading="lazy";img.decoding="async";return img}
 function titleLink(p){const a=make("a","",p.title);a.href=articleHash(p);a.dataset.open=p.id;return a}
 const dateFmt=(value,options)=>new Intl.DateTimeFormat("en-NG",{timeZone:"UTC",...options}).format(new Date(value+"T00:00:00Z"));
-function postCard(p){const card=make("article","card"),copy=make("div","card-copy"),h=make("h5");h.append(titleLink(p));copy.append(meta(p),h);if(p.excerpt)copy.append(make("p","excerpt",p.excerpt));const due=deadline(p);if(due)copy.append(due);const read=make("a","read","Read post");read.href=articleHash(p);read.dataset.open=p.id;read.setAttribute("aria-label","Read post: "+p.title);copy.append(read);const image=art(p);if(image)card.append(image);card.append(copy);return card}
+function postCard(p){const card=make("article","card"),copy=make("div","card-copy"),h=make("h5");card.classList.add("card--"+p.category);h.append(titleLink(p));copy.append(meta(p),h);if(p.excerpt)copy.append(make("p","excerpt",p.excerpt));const due=deadline(p);if(due){if(due.dataset.status==="closed")card.classList.add("card--closed");copy.append(due)}const read=make("a","read","Read post");read.href=articleHash(p);read.dataset.open=p.id;read.setAttribute("aria-label","Read post: "+p.title);copy.append(read);const image=art(p);if(image){card.classList.add("card--with-image");card.append(image)}card.append(copy);return card}
+const warningHeading=/^(?:⚠️\s*)?(?:(?:RECOGNISE THE )?WARNING SIGNS(?: YOU MUST NOT IGNORE)?|(?:urgent|emergency) warning signs)$/i;
+const isCapsHeading=text=>/^(?:[^\p{L}\p{N}\s]+\s*)?[A-Z][A-Z\s,?'’-]*:?$/u.test(text);
+function appendHealthBody(post,text){
+ let steps=null,warningBox=null,firstParagraph=true;
+ for(const [position,paragraph] of post.body.entries()){
+  const heading=isCapsHeading(paragraph)||warningHeading.test(paragraph);
+  /* A closing line at the very end of the post is not part of the warning. */
+  const closingLine=position===post.body.length-1&&warningBox&&warningBox.children.length>1;
+  if(heading||closingLine)warningBox=null;
+  if(warningHeading.test(paragraph)){steps=null;warningBox=make("aside","health-callout health-warning");warningBox.append(make("h2","health-callout__title",paragraph.replace(/^⚠️\s*/,"")));text.append(warningBox);continue}
+  if(warningBox){warningBox.append(make("p","",paragraph));continue}
+  const step=paragraph.match(/^(\d+)\.\s+(.+)$/);
+  if(step){if(!steps){steps=make("ol","health-steps");steps.start=Number(step[1]);steps.style.counterReset="health-step "+(steps.start-1);text.append(steps)}steps.append(make("li","",step[2]));continue}
+  steps=null;
+  const warning=paragraph.match(/^(?:⚠️\s*)?WARNING SIGNS\s+(.+)$/i);
+  if(warning){const box=make("aside","health-callout health-warning"),title=make("h2","health-callout__title","Warning signs");box.append(title,make("p","",warning[1]));text.append(box);continue}
+  const lesson=paragraph.match(/^A HEALTHCARE-SYSTEM LESSON\s+(.+)$/i);
+  if(lesson){const box=make("aside","health-callout health-system-note"),title=make("h2","health-callout__title","A healthcare-system lesson");box.append(title,make("p","",lesson[1]));text.append(box);continue}
+  if(heading){text.append(make("h2","health-section-title",paragraph));continue}
+  text.append(make("p",firstParagraph?"health-lead":"",paragraph));firstParagraph=false;
+ }
+}
+const opportunityHeading=/^(?:who (?:should|can|is) .*\?|what (?:does|will) .*\?|what to prepare|(?:application |closing |new application )?deadline|closing date|benefits(?: and value)?|funding and benefits|(?:value, )?costs and limitations|eligibility(?: requirements| and required documents)?|eligible areas|requirements?|how to apply|important (?:dates|limitations|funding transparency)|programme (?:duration|schedule|structure|timeline)|(?:documents to prepare|required documents)(?: for .*)?)$/i;
+/* Single capitalised words are usually acronyms (JAMB, NNPC), so they need to be a known heading. */
+const isOpportunityHeading=text=>opportunityHeading.test(text)||(isCapsHeading(text)&&/\s/.test(text.trim()));
+function appendOpportunityBody(post,text){
+ let section=null,intro=null;
+ const startSection=heading=>{
+  const normalized=heading.toLocaleLowerCase();
+  const kind=normalized.includes("salary")||normalized.includes("benefit")?"benefits":normalized.includes("apply")&&!normalized.startsWith("who")?"apply":normalized.includes("deadline")||normalized.includes("closing date")?"deadline":normalized.includes("cost")?"costs":normalized.includes("who")||normalized.includes("eligib")?"eligibility":"details";
+  section=make("section","opportunity-section opportunity-section--"+kind);
+  section.append(make("h2","opportunity-section__title",heading));
+  text.append(section);
+ };
+ for(const paragraph of post.body){
+  if(isOpportunityHeading(paragraph)){startSection(paragraph);continue}
+  const inlineHeading=paragraph.match(/^([A-Z][A-Z\s?&'-]{2,}?)\s+([A-Z][a-z][\s\S]*)$/);
+  const bullet=inlineHeading&&/\n-$/.test(inlineHeading[1]);
+  const heading=inlineHeading&&inlineHeading[1].replace(/\n-$/,"").trim();
+  if(inlineHeading&&isOpportunityHeading(heading)){startSection(heading);section.append(make("p","",(bullet?"- ":"")+inlineHeading[2]));continue}
+  if(!section&&!intro){intro=make("div","opportunity-lead");text.append(intro)}
+  (section||intro).append(make("p","",paragraph));
+ }
+}
+function opportunityStatus(post,status,reminder){
+ const panel=make("aside","opportunity-deadline opportunity-deadline--"+status);
+ panel.setAttribute("aria-label","Opportunity application deadline");
+ const badge=make("span","opportunity-deadline__badge",status==="closed"?"Closed":status==="upcoming"?"Upcoming":"Check date");
+ const details=make("div","opportunity-deadline__details");
+ details.append(make("span","opportunity-deadline__label",status==="unverified"?"Official listing":"Application deadline"));
+ if(status==="unverified")details.append(make("p","opportunity-deadline__date",reminder));
+ else{const label=status==="closed"?(post.deadlineLabel||"").replace(/^closed\s*[—:-]\s*(?:deadline passed:\s*)?/i,"").trim():post.deadlineLabel;const date=make("time","opportunity-deadline__date",label||reminder);if(post.deadline)date.dateTime=post.deadline;details.append(date)}
+ panel.append(badge,details);
+ return panel;
+}
 function renderCards(){
  const searchTerms=state.query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
- const posts=postData.filter(p=>{
+ const matchingPosts=postData.filter(p=>{
   if(state.filter!=="all"&&p.category!==state.filter)return false;
   const searchable=[p.title,p.excerpt,p.series,labels[p.category],...p.body,...p.links.flatMap(x=>[x.label,x.href])].join(" ").toLocaleLowerCase();
   return searchTerms.every(term=>searchable.includes(term));
  }).sort((a,b)=>b.date.localeCompare(a.date)||rank[a.category]-rank[b.category]);
- cards.replaceChildren();monthJumps.replaceChildren();clearSearch.hidden=!state.query;for(const b of buttons)b.setAttribute("aria-pressed",String(b.dataset.filter===state.filter));document.getElementById("result-count").textContent=posts.length===1?"1 post":posts.length+" posts";monthJumps.hidden=new Set(posts.map(p=>p.date.slice(0,7))).size<2;
+ const availableMonths=[...new Set(matchingPosts.map(p=>p.date.slice(0,7)))];
+ if(state.month!=="all"&&!availableMonths.includes(state.month))state.month="all";
+ const posts=state.month==="all"?matchingPosts:matchingPosts.filter(p=>p.date.slice(0,7)===state.month);
+ cards.replaceChildren();monthJumps.replaceChildren();for(const b of buttons)b.setAttribute("aria-pressed",String(b.dataset.filter===state.filter));for(const option of mobileFilterOptions)option.setAttribute("aria-pressed",String(option.dataset.mobileFilter===state.filter));mobileFilterSelected.textContent=state.filter==="all"?"All categories":labels[state.filter];clearSearch.hidden=!state.query;resultCount.classList.toggle("visually-hidden",!searchTerms.length);resultCount.textContent=posts.length===1?"1 post":posts.length+" posts";monthJumps.hidden=availableMonths.length<2;
+ if(!monthJumps.hidden){
+  const all=make("button","month-jump month-jump--all","All months");all.type="button";all.dataset.month="all";all.setAttribute("aria-pressed",String(state.month==="all"));monthJumps.append(all);
+  let navYear="",navYearGroup,navYearLinks;
+  for(const month of availableMonths){
+   const year=month.slice(0,4);
+   if(year!==navYear){navYear=year;navYearGroup=make("div","month-year");navYearGroup.dataset.year=year;navYearGroup.setAttribute("role","group");navYearGroup.setAttribute("aria-label",year);navYearGroup.append(make("span","month-year__title",year));navYearLinks=make("div","month-year__links");navYearGroup.append(navYearLinks);monthJumps.append(navYearGroup)}
+   const button=make("button","month-jump",dateFmt(month+"-01",{month:"long"}));button.type="button";button.dataset.month=month;button.setAttribute("aria-pressed",String(state.month===month));navYearLinks.append(button);
+  }
+ }
  if(!posts.length){const empty=make("div","empty");empty.append(make("h3","",postData.length?"No matching posts":"No archive posts yet"),make("p","",postData.length?"Try a different search or category.":"Curated editorial posts will appear here after review."));cards.append(empty);return}
  let currentMonth="",currentDate="",monthSection,dayCards;
  for(const p of posts){
   const month=p.date.slice(0,7);
-  if(month!==currentMonth){currentMonth=month;currentDate="";monthSection=make("section","month-group");const heading=make("h3","month-title",dateFmt(month+"-01",{month:"long",year:"numeric"}));heading.id="month-"+month;monthSection.setAttribute("aria-labelledby",heading.id);monthSection.append(heading);cards.append(monthSection);const jump=make("a","",heading.textContent);jump.href="#"+heading.id;monthJumps.append(jump)}
+  if(month!==currentMonth){currentMonth=month;currentDate="";monthSection=make("section","month-group");const heading=make("h3","month-title",dateFmt(month+"-01",{month:"long",year:"numeric"}));heading.classList.add("month-title--"+month.slice(5,7));heading.id="month-"+month;monthSection.setAttribute("aria-labelledby",heading.id);monthSection.append(heading);cards.append(monthSection)}
   if(p.date!==currentDate){currentDate=p.date;const day=make("section","day-group");const heading=make("h4","day-title",dateFmt(p.date,{weekday:"long",day:"numeric",month:"long"}));heading.id="date-"+p.date;day.setAttribute("aria-labelledby",heading.id);dayCards=make("div","cards");day.append(heading,dayCards);monthSection.append(day)}
   dayCards.append(postCard(p));dayCards.dataset.layout=dayCards.children.length===1?"single":"grid";
  }
 }
-function renderArticle(post){const root=make("article","article");const back=make("a","back","Back to posts");back.href="#";back.dataset.home="";const h=make("h1","",post.title);h.tabIndex=-1;const text=make("div","text");for(const paragraph of post.body)text.append(make("p","",paragraph));if(post.links.length){text.append(make("h2","article-label","Sources and links"));const ul=make("ul","source-list");for(const source of post.links){if(!source.href.startsWith("https://"))continue;const closed=(post.deadline&&Date.now()>=Date.parse(post.deadline))||/\bclosed\b/i.test(post.deadlineLabel||"");const unverified=!post.deadline||!post.deadlineLabel;const action=/\bapply\b|\bapplication\b/i.test(source.label);const label=action&&(closed||unverified)?(closed?"Archived application details":"Confirm status with organiser"):source.label;const a=make("a","",label);a.href=source.href;a.target="_blank";a.rel="noopener noreferrer";const li=make("li");li.append(a);ul.append(li)}text.append(ul)}root.append(back,meta(post),h);const due=deadline(post);if(due){due.style.width="fit-content";due.style.marginTop="1rem";root.append(due)}const image=art(post);if(image)root.append(image);root.append(text);reader.replaceChildren(root);return h}
-function route({moveFocus=false}={}){let id="";try{if(location.hash.startsWith("#post/"))id=decodeURIComponent(location.hash.slice(6))}catch{}const post=postData.find(p=>p.id===id);if(post){index.hidden=true;reader.hidden=false;state.current=id;document.title=post.title+" | Insights";const h=renderArticle(post);if(moveFocus){window.scrollTo(0,0);h.focus({preventScroll:true})}}else{const was=state.current;reader.hidden=true;index.hidden=false;state.current=null;document.title="Insights | Dr. Emmanuel A. Owolabi";if(moveFocus&&was){const target=[...cards.querySelectorAll("[data-open]")].find(a=>a.dataset.open===state.returnTo)||document.getElementById("browse-title");target.focus()}}}
+function renderArticle(post){
+ const isThought=post.category==="thought";
+ const isHealth=post.category==="health";
+ const isOpportunity=post.category==="opportunity";
+ const root=make("article",isThought?"article article--thought":isHealth?"article article--health":isOpportunity?"article article--opportunity":"article");
+ const back=make("a","back","All posts");back.href="#main";root.append(back);
+ const h=make("h1","",post.title);h.tabIndex=-1;
+ const text=make("div","text");
+ if(isHealth)appendHealthBody(post,text);else if(isOpportunity)appendOpportunityBody(post,text);else for(const paragraph of post.body)text.append(make("p","",paragraph));
+ if(post.links.length){
+  text.append(make("h2","article-label","Sources and links"));
+  const ul=make("ul","source-list");
+  for(const source of post.links){
+   if(!source.href.startsWith("https://"))continue;
+   const closed=(post.deadline&&Date.now()>=Date.parse(post.deadline))||/\bclosed\b/i.test(post.deadlineLabel||"");
+   const unverified=!post.deadline||!post.deadlineLabel;
+   const action=/\bapply\b|\bapplication\b/i.test(source.label);
+   const label=action&&(closed||unverified)?(closed?"Archived application details":"Confirm status with organiser"):source.label;
+   const a=make("a","",label);a.href=source.href;a.target="_blank";a.rel="noopener noreferrer";
+   const li=make("li");li.append(a);ul.append(li);
+  }
+  text.append(ul);
+ }
+ if(isHealth){const heading=make("header","health-article-header");heading.append(meta(post),h);root.append(heading)}else if(isOpportunity){const heading=make("header","opportunity-article-header");heading.append(meta(post),h);root.append(heading)}else root.append(meta(post),h);
+ const due=deadline(post);if(due){if(isOpportunity)root.append(opportunityStatus(post,due.dataset.status,due.textContent));else{due.style.width="fit-content";due.style.marginTop="1rem";root.append(due)}}
+ const image=art(post);if(image)root.append(image);
+ if(isThought){
+  const feature=make("blockquote","thought-feature");
+  const mark=make("span","thought-feature__mark","“");mark.setAttribute("aria-hidden","true");
+  feature.append(mark,text);root.append(feature);
+ }else root.append(text);
+ reader.replaceChildren(root);return h;
+}
+function route({moveFocus=false}={}){let id="";try{if(location.hash.startsWith("#post/"))id=decodeURIComponent(location.hash.slice(6))}catch{}const post=postData.find(p=>p.id===id);if(post){index.hidden=true;reader.hidden=false;state.current=id;document.title=post.title+" | Insights";const h=renderArticle(post);if(moveFocus){window.scrollTo(0,0);h.focus({preventScroll:true})}}else{const was=state.current;reader.hidden=true;index.hidden=false;state.current=null;document.title="Insights | Dr. Emmanuel A. Owolabi";if(moveFocus&&was){const target=[...cards.querySelectorAll("[data-open]")].find(a=>a.dataset.open===state.returnTo)||(mobileFilterSummary.getClientRects().length?mobileFilterSummary:buttons[0]);target.focus()}}}
+function ensureArchiveBackEntry(){
+ if(!location.hash.startsWith("#post/")||(history.state&&history.state.insightsView==="article"))return;
+ const articleUrl=location.href;
+ history.replaceState({insightsView:"archive"},"",location.pathname+location.search);
+ history.pushState({insightsView:"article"},"",articleUrl);
+}
 for(const b of buttons)b.addEventListener("click",()=>{state.filter=b.dataset.filter;renderCards()});
-search.addEventListener("input",()=>{state.query=search.value;renderCards()});
+for(const option of mobileFilterOptions)option.addEventListener("click",()=>{state.filter=option.dataset.mobileFilter;mobileFilter.open=false;renderCards();mobileFilterSummary.focus({preventScroll:true})});
+search.addEventListener("input",()=>{state.query=search.value;state.month="all";renderCards()});
 clearSearch.addEventListener("click",()=>{search.value="";state.query="";renderCards();search.focus()});
-document.addEventListener("click",e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest("a[data-open],a[data-home]");if(!a)return;if(a.hasAttribute("data-open")){state.returnTo=a.dataset.open;return}e.preventDefault();if(state.current){location.hash="";return}window.scrollTo(0,0);document.getElementById("hero-title").setAttribute("tabindex","-1");document.getElementById("hero-title").focus({preventScroll:true})});
-window.addEventListener("hashchange",()=>route({moveFocus:true}));renderCards();route();
+mobileFilter.addEventListener("keydown",e=>{if(e.key==="Escape"&&mobileFilter.open){mobileFilter.open=false;mobileFilterSummary.focus()}});
+document.addEventListener("click",e=>{if(!mobileFilter.contains(e.target))mobileFilter.open=false});
+monthJumps.addEventListener("click",e=>{const button=e.target.closest("button[data-month]");if(!button)return;state.month=button.dataset.month;renderCards();const selected=[...monthJumps.querySelectorAll("button[data-month]")].find(item=>item.dataset.month===state.month);if(selected)selected.focus({preventScroll:true})});
+document.addEventListener("click",e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest("a[data-open]");if(a)state.returnTo=a.dataset.open});
+window.addEventListener("hashchange",()=>route({moveFocus:true}));renderCards();ensureArchiveBackEntry();route();
 </script>
 <script type="module" src="../js/subscribe.js"></script>
 </body>

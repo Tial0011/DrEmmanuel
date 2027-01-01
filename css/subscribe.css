@@ -1,5 +1,16 @@
 /* Email sign-up on Insights, and the /subscribe/ page. */
 .subscribe { --s-navy: #0a1a2f; --s-teal: #0f766e; --s-tint: #e8f2ef; padding-block: clamp(2.75rem, 6vw, 5rem); background: #fff; border-bottom: 1px solid rgba(10, 26, 47, .14); color: var(--s-navy); scroll-margin-top: var(--nav-h, 78px); }
+.subscribe--fold { padding-block: 0; }
+.subscribe__bar { display: block; cursor: pointer; list-style: none; }
+.subscribe__bar::-webkit-details-marker { display: none; }
+.subscribe__bar > .wrap { display: flex; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding-block: 1.1rem; }
+.subscribe__lead { font-size: 1.05rem; line-height: 1.45; }
+.subscribe__open { flex: none; display: inline-flex; align-items: center; min-height: 2.9rem; padding-inline: 1.4rem; border-radius: 6px; background: #ffc20e; font-weight: 700; }
+.subscribe__bar:hover .subscribe__open { background: #ffd24a; }
+.subscribe__bar:focus-visible { outline: 3px solid var(--s-teal); outline-offset: -3px; }
+.subscribe--fold[open] .subscribe__open { background: var(--s-tint); }
+.subscribe--fold .subscribe__inner { padding-block: 1.5rem clamp(2.5rem, 5vw, 4rem); }
+.subscribe--fold h2 { font-size: clamp(2rem, 3.6vw, 2.9rem); }
 .subscribe__inner { display: grid; grid-template-columns: 5fr 7fr; gap: 2.5rem clamp(2rem, 6vw, 5.5rem); }
 .subscribe :is(h1, h2) { font-family: var(--font-display); font-size: clamp(2.3rem, 4.6vw, 3.6rem); font-weight: 600; line-height: 1.05; letter-spacing: -.02em; }
 .subscribe__copy p { max-width: 38ch; margin-top: 1.1rem; color: #50607a; font-size: 1.1rem; line-height: 1.6; }

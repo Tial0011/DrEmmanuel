@@ -114,11 +114,48 @@ function safeFile(root,name){
  ensure(resolved.startsWith(base+path.sep)&&resolved===input&&fs.statSync(resolved).isFile()&&fs.statSync(resolved).size<=12_000_000,'asset','expected an existing local image below 12 MB without a symlink');
  return resolved;
 }
+/* Titles arrive in capitals, sentence case or title case. The page shows them all in title case.
+   posts.json keeps the original. Acronyms keep their capitals when they are listed here, have no
+   vowels (NLNG), or are written in capitals in the post's own sentences. */
+const smallWords=new Set('a an and as at but by for from in into nor of on or per the to via with'.split(' '));
+const acronyms=new Map('AI AIDS CAD EU HIV MBA MSc NCDC PhD STEM TB UC UK UN UNESCO UNICEF USA UTME'.split(' ').map(word=>[word.toUpperCase(),word]));
+const isUpper=word=>/\p{L}/u.test(word)&&word===word.toUpperCase();
+function bodyAcronyms(body){
+ const upper=new Set(),other=new Set();
+ for(const paragraph of body){
+  const words=paragraph.match(/\p{L}+/gu)||[];
+  words.forEach((word,i)=>{
+   if(!isUpper(word)||word.length<2)other.add(word.toUpperCase());
+   else if(word.length<=7&&![words[i-1],words[i+1]].some(near=>near&&near.length>1&&isUpper(near)))upper.add(word);
+  });
+ }
+ return new Set([...upper].filter(word=>!other.has(word)));
+}
+export function displayTitle(title,body=[]){
+ const allCaps=(title.match(/\p{Lu}/gu)||[]).length>(title.match(/\p{Ll}/gu)||[]).length;
+ const known=allCaps?bodyAcronyms(body):new Set();
+ const words=[...title.matchAll(/\p{L}[\p{L}\p{M}]*(?:['’]\p{L}+)?/gu)];
+ let out='',end=0;
+ words.forEach((match,i)=>{
+  const gap=title.slice(end,match.index),word=match[0],upper=word.toUpperCase(),lower=word.toLowerCase();
+  const next=title.slice(match.index+word.length);
+  const edge=(i===0&&!/\d/.test(gap))||i===words.length-1||/[.?!:—–…“"(]/.test(gap);
+  let shown;
+  if(acronyms.has(upper))shown=acronyms.get(upper);
+  else if(/^[$€£₦]/.test(next))shown=word;
+  else if(allCaps&&isUpper(word)&&((word.length>1&&!/[AEIOUY]/.test(word))||known.has(word)))shown=word;
+  else if(allCaps&&!isUpper(word))shown=word;
+  else if(!edge&&smallWords.has(lower))shown=allCaps?lower:word;
+  else shown=allCaps?upper[0]+lower.slice(1):word[0].toUpperCase()+word.slice(1);
+  out+=gap+shown;end=match.index+word.length;
+ });
+ return out+title.slice(end);
+}
 function build(feedPath,out){
  const feed=verifyFeed(load(feedPath));
  const assets=[...new Set(feed.posts.flatMap(p=>p.image?[p.image.src]:[]))].map(name=>({name,source:safeFile(path.dirname(feedPath),name)}));
  const template=fs.readFileSync(path.join(here,'index.template.html'),'utf8');
- const payload=JSON.stringify(feed.posts).replace(/</g,'\\u003c');
+ const payload=JSON.stringify(feed.posts.map(post=>({...post,title:displayTitle(post.title,post.body)}))).replace(/</g,'\\u003c');
  ensure(template.split('__INSIGHTS_POST_DATA__').length===2,'template','expected exactly one data insertion marker');
  ensure(out!==here&&!here.startsWith(out+path.sep),'output','use a separate output directory');
  fs.mkdirSync(out,{recursive:true});

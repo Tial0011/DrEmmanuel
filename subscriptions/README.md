@@ -6,7 +6,8 @@ Both use `js/subscribe.js` and `css/subscribe.css`.
 
 This folder is a separate Netlify project, `emmanuel-daily-posts`, in Emmanuel's own Netlify
 account. The main site's hosting is unchanged, and publishing a post needs no extra step here:
-each delivery reads `https://dremmanuelowolabi.com/update/insights/posts.json`.
+each delivery reads the posts inside `https://dremmanuelowolabi.com/insights/`, so titles match the
+site, or `update/insights/posts.json` if that fails.
 
 | Part | What it does |
 |---|---|
