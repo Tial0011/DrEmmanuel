@@ -28,12 +28,14 @@ Upload the folder as is to Netlify, GitHub Pages or any static host; publish dir
 
 | Folder | Purpose |
 |---|---|
-| `components/` | Reusable fragments (navbar, footer, scroll indicator) |
+| `components/` | Reusable fragments (navbar, footer) |
 | `sections/` | One file per homepage section, included in order in the generated `<main>` |
 | `index.template.html` | Homepage template and list of fragments to include |
 | `index.html` | Generated, crawler-readable homepage served by static hosts |
 | `scripts/build-homepage.mjs` | Builds `index.html` from the template and its fragments |
-| `css/` | `variables.css` holds every colour, size and font token; `components/` has one stylesheet per component |
+| `css/main.css` | The whole site's styles; colour and type tokens are at the top |
+| `css/insights.css` | Extra styles for the Insights archive only |
+| `assets/fonts/` | Archivo (headings) and Instrument Sans (text), self-hosted |
 | `js/config.js` | Single source of truth: name, email, nav links, socials, section order |
 | `js/component-loader.js` | Fetches fragments only as a fallback when a page has not been pre-rendered |
 
@@ -44,14 +46,10 @@ Upload the folder as is to Netlify, GitHub Pages or any static host; publish dir
 - **Nav links:** edit `js/config.js` (`nav`). A nav item's `id` must match the section's `id`.
 - **Homepage section order:** edit the `include:sections/...` entries in `index.template.html`, then run `node scripts/build-homepage.mjs`.
 - **Homepage section content:** edit its file in `sections/`, then run `node scripts/build-homepage.mjs`.
-- **Colours and type:** edit `css/variables.css` only.
+- **Colours and type:** edit the tokens at the top of `css/main.css`. When the CSS changes, raise the `?v=` number in `index.template.html`, `gallery.html` and `scripts/insights/index.template.html`, then rebuild.
 - **Email and socials:** `js/config.js`, plus the three social links in `components/footer.html` (currently generic placeholders).
-- **Portrait:** replace `assets/images/portrait.jpg` with a high-resolution photo (about 1200px wide). The current file is a temporary crop from a phone screenshot. If the file is missing, `portrait-placeholder.svg` is used.
+- **Portrait:** the hero uses `assets/images/portrait-cutout.webp`, a background-free version of `assets/images/portrait.jpg`. A higher-resolution original (about 1400px wide) would look sharper on large screens.
 
 ## Motion
 
-One orchestrated moment: the hero entrance and the pulse line drawing itself. Everything respects `prefers-reduced-motion`.
-
-## Status
-
-Stage 1 delivers the foundation, design system, navbar, hero and footer. About has real copy; the other sections are labelled placeholders for stages 2 to 5.
+One entrance in the hero, then small reveals on scroll. Everything respects `prefers-reduced-motion`.
