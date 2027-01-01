@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {mergeFeeds,verifyFeed} from './build.mjs';
+import {displayTitle,mergeFeeds,verifyFeed} from './build.mjs';
 const template=fs.readFileSync(new URL('./index.template.html',import.meta.url),'utf8');
 assert.match(template,/<h1 id="insights-title" class="visually-hidden">Insights<\/h1>/);
 assert.match(template,/class="count visually-hidden"/);
@@ -14,9 +14,6 @@ assert.match(template,/data-mobile-filter="opportunity"/);
 assert.match(template,/mobileFilterOptions\)option\.addEventListener\("click"/);
 assert.match(template,/e\.key==="Escape"/);
 assert.doesNotMatch(template,/id="filter-select"|filterSelect|<select\b/);
-assert.match(template,/function appendTitle\(container,title,id\)/);
-assert.match(template,/appendTitle\(a,p\.title,p\.id\)/);
-assert.match(template,/appendTitle\(h,post\.title,post\.id\)/);
 assert.match(template,/month-year__links/);
 assert.match(template,/monthJumps\.addEventListener\("click"/);
 assert.match(template,/state\.month==="all"\?matchingPosts/);
@@ -46,6 +43,19 @@ assert.match(template,/rel="canonical" href="https:\/\/dremmanuelowolabi\.com\/i
 assert.match(template,/property="og:title"/);
 assert.doesNotMatch(template,/noindex|design preview|archive preview/i);
 assert.doesNotMatch(template,/[←→↑↓↗]/);
+assert.doesNotMatch(template,/title-accent/);
+for(const [from,to,body] of [
+ ['YOU CANNOT KNOW SOMEONE\'S HIV STATUS BY LOOKING AT THEM','You Cannot Know Someone\'s HIV Status by Looking at Them'],
+ ['US$5,000 SEED CAPITAL FOR AFRICAN ENTREPRENEURS','US$5,000 Seed Capital for African Entrepreneurs'],
+ ['THE MAN WHO FELT FINE — UNTIL HIS BLOOD PRESSURE WAS CHECKED','The Man Who Felt Fine — Until His Blood Pressure Was Checked'],
+ ['NLNG UNDERGRADUATE SCHOLARSHIP SCHEME 2026/2027','NLNG Undergraduate Scholarship Scheme 2026/2027'],
+ ['FULLY FUNDED OXFORD PhD SCHOLARSHIPS','Fully Funded Oxford PhD Scholarships'],
+ ['WHAT THE WHO ADVISES','What the WHO Advises',['The WHO recommends vaccination.']],
+ ['STUDY WITH IBRO IN KENYA','Study with IBRO in Kenya',['Apply to IBRO by Friday.']],
+ ['€30,500 IN FELLOWSHIP ALLOWANCES','€30,500 in Fellowship Allowances'],
+ ['Do the small assignment well','Do the Small Assignment Well'],
+ ['Commit the New Year to God','Commit the New Year to God'],
+])assert.equal(displayTitle(from,body),to);
 const wrap=posts=>({schemaVersion:1,posts});
 const thought={id:'2026-11-24-test-thought',category:'thought',title:'Test thought',date:'2026-11-24',excerpt:'One excerpt',body:['One body paragraph.'],links:[]};
 const health={id:'2026-10-22-test-health',category:'health',title:'Test health',date:'2026-10-22',excerpt:'A second excerpt',body:['A second body paragraph.'],links:[{label:'Example source',href:'https://example.org/reference'}]};

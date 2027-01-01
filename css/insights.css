@@ -131,26 +131,6 @@ a:focus-visible, button:focus-visible { outline-color: #152b3e; }
 .month-title--10 { background: #c2410c; }
 .month-title--11 { background: #7e22ce; }
 .month-title--12 { background: #166534; }
-.title-accent {
-  display: inline-block;
-  padding-inline: .16em;
-  transform: rotate(-1.5deg);
-  border-radius: .16em;
-  color: #fff;
-  box-shadow: 0 .12em .35em rgba(10,26,47,.18);
-}
-.title-accent--01 { background: #075985; }
-.title-accent--02 { background: #6d28d9; }
-.title-accent--03 { background: #0f766e; }
-.title-accent--04 { background: #15803d; }
-.title-accent--05 { background: #a16207; }
-.title-accent--06 { background: #0369a1; }
-.title-accent--07 { background: #be185d; }
-.title-accent--08 { background: #9f1239; }
-.title-accent--09 { background: #4338ca; }
-.title-accent--10 { background: #c2410c; }
-.title-accent--11 { background: #7e22ce; }
-.title-accent--12 { background: #166534; }
 .month-jump {
   padding: .3rem .65rem;
   border: 1px solid #d6dfe1;
@@ -167,9 +147,7 @@ a:focus-visible, button:focus-visible { outline-color: #152b3e; }
 .filter { color: #152b3e; }
 .filter[aria-pressed="true"] { background: #0f766e; border-color: #0f766e; }
 .filter:hover:not([aria-pressed="true"]) { background: #e8f2ef; }
-.day-group .cards { align-items: stretch; grid-auto-rows: minmax(22.5rem, auto); gap: 1rem; }
-.day-group .card { height: 22.5rem; }
-.day-group .card--with-image { height: 29.5rem; }
+.day-group .cards { align-items: stretch; gap: 1rem; }
 .day-group .card--with-image .post-image { flex: none; height: 7rem; aspect-ratio: auto; }
 .day-group .card-copy { min-height: 0; overflow: hidden; padding: 1rem 1.05rem 1.1rem; }
 .day-group .card h5 {
@@ -183,7 +161,6 @@ a:focus-visible, button:focus-visible { outline-color: #152b3e; }
 }
 .day-group .excerpt {
   display: -webkit-box;
-  min-height: 2.8em;
   margin-bottom: .8rem;
   overflow: hidden;
   -webkit-box-orient: vertical;
@@ -711,8 +688,6 @@ a:focus-visible, button:focus-visible { outline-color: #152b3e; }
   .day-group .cards { grid-auto-rows: auto; gap: .75rem; }
   .day-group .card,
   .day-group .card--with-image {
-    height: auto;
-    min-height: 13.5rem;
     border-left-width: 4px;
     border-radius: .7rem;
     box-shadow: 0 5px 16px rgba(10,26,47,.055);

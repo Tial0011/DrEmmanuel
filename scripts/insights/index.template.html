@@ -99,21 +99,10 @@ document.addEventListener("keydown",event=>{if(event.key==="Escape")setMenuOpen(
 window.matchMedia("(min-width: 1051px)").addEventListener("change",event=>{if(event.matches)setMenuOpen(false)});
 const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
 const articleHash=p=>"#post/"+encodeURIComponent(p.id);
-const titleStopWords=new Set("a an and are as at be by for from in into is it of on or the to with until what who how which up".split(" "));
-function appendTitle(container,title,id){
- const parts=title.split(/(\s+)/);
- let highlighted=parts.findIndex(part=>{if(!/[\p{L}]/u.test(part))return false;const word=part.toLowerCase().replace(/^[^\p{L}]+|[^\p{L}]+$/gu,"");return word&&!titleStopWords.has(word)});
- if(highlighted<0)highlighted=parts.findIndex(part=>/[\p{L}]/u.test(part));
- let hash=0;for(const character of id)hash=(hash*31+character.charCodeAt(0))>>>0;
- for(let i=0;i<parts.length;i++){
-  if(i===highlighted)container.append(make("span","title-accent title-accent--"+String(hash%12+1).padStart(2,"0"),parts[i]));
-  else container.append(document.createTextNode(parts[i]));
- }
-}
 function meta(p){const d=make("p","meta");d.append(make("span","tag tag-"+p.category,labels[p.category]));if(p.series)d.append(make("span","tag tag-series",p.series));const t=make("time","",new Intl.DateTimeFormat("en-NG",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}).format(new Date(p.date+"T00:00:00Z")));t.dateTime=p.date;d.append(t);return d}
 function deadline(p){if(p.category!=="opportunity")return null;if(!p.deadline||!p.deadlineLabel){const d=make("p","deadline","Deadline not verified. Confirm dates at the official source.");d.dataset.status="unverified";return d}const statedClosed=/\bclosed\b/i.test(p.deadlineLabel),closed=Date.now()>=Date.parse(p.deadline)||statedClosed;const label=statedClosed?p.deadlineLabel:closed?"Closed — deadline passed: "+p.deadlineLabel:"Apply by "+p.deadlineLabel;const d=make("p","deadline",label);d.dataset.status=closed?"closed":"upcoming";return d}
 function art(p){if(!p.image)return null;const img=make("img","post-image");img.src=p.image.src;img.alt=p.image.alt;img.loading="lazy";img.decoding="async";return img}
-function titleLink(p){const a=make("a");appendTitle(a,p.title,p.id);a.href=articleHash(p);a.dataset.open=p.id;return a}
+function titleLink(p){const a=make("a","",p.title);a.href=articleHash(p);a.dataset.open=p.id;return a}
 const dateFmt=(value,options)=>new Intl.DateTimeFormat("en-NG",{timeZone:"UTC",...options}).format(new Date(value+"T00:00:00Z"));
 function postCard(p){const card=make("article","card"),copy=make("div","card-copy"),h=make("h5");card.classList.add("card--"+p.category);h.append(titleLink(p));copy.append(meta(p),h);if(p.excerpt)copy.append(make("p","excerpt",p.excerpt));const due=deadline(p);if(due){if(due.dataset.status==="closed")card.classList.add("card--closed");copy.append(due)}const read=make("a","read","Read post");read.href=articleHash(p);read.dataset.open=p.id;read.setAttribute("aria-label","Read post: "+p.title);copy.append(read);const image=art(p);if(image){card.classList.add("card--with-image");card.append(image)}card.append(copy);return card}
 const warningHeading=/^(?:⚠️\s*)?(?:(?:RECOGNISE THE )?WARNING SIGNS(?: YOU MUST NOT IGNORE)?|(?:urgent|emergency) warning signs)$/i;
@@ -206,7 +195,7 @@ function renderArticle(post){
  const isOpportunity=post.category==="opportunity";
  const root=make("article",isThought?"article article--thought":isHealth?"article article--health":isOpportunity?"article article--opportunity":"article");
  const back=make("a","back","All posts");back.href="#main";root.append(back);
- const h=make("h1");appendTitle(h,post.title,post.id);h.tabIndex=-1;
+ const h=make("h1","",post.title);h.tabIndex=-1;
  const text=make("div","text");
  if(isHealth)appendHealthBody(post,text);else if(isOpportunity)appendOpportunityBody(post,text);else for(const paragraph of post.body)text.append(make("p","",paragraph));
  if(post.links.length){
