@@ -23,7 +23,7 @@ site, or `update/insights/posts.json` if that fails.
 | `RESEND_API_KEY` | yes | Sign-up stays closed until this is set. Redeploy after setting it. |
 | `MAIL_FROM` | no | Default `Dr. Emmanuel Owolabi <daily@dremmanuelowolabi.com>`. The domain must be verified in Resend. |
 | `MAIL_REPLY_TO` | no | Where replies go |
-| `ENQUIRY_TO` | no | Who receives the homepage enquiries. Default: the address on the site. |
+| `ENQUIRY_TO` | no | Who receives the homepage enquiries. Default: the Gmail inbox that hello@ also forwards to. |
 
 ## Behaviour worth knowing
 
