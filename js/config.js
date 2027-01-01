@@ -4,7 +4,7 @@ export const config = {
     name: "Dr. Emmanuel A. Owolabi",
     monogram: "EAO",
     tagline: "Physician · Health Innovator · Institution Builder",
-    email: "abiodunowolabi2000@gmail.com",
+    email: "hello@dremmanuelowolabi.com",
     enquiryApi: "https://emmanuel-daily-posts.netlify.app/api/enquiry",
     year: new Date().getFullYear(),
   },
