@@ -15,8 +15,7 @@ export function initAnimations() {
     ".memory-cta-strip",
     ".insights-intro, .insights-list",
     ".quote-section > *",
-    ".contact-section > *",
-    ".footer > *"
+    ".contact-section > *"
   ].flatMap((selector) => [...document.querySelectorAll(selector)]);
 
   revealTargets.forEach((element, index) => {

@@ -559,7 +559,7 @@ a:focus-visible, button:focus-visible { outline-color: #152b3e; }
   .mobile-filter__label {
     flex: none;
     color: var(--muted);
-    font-size: .62rem;
+    font-size: .74rem;
     font-weight: 820;
     letter-spacing: .09em;
     text-transform: uppercase;
@@ -679,12 +679,12 @@ a:focus-visible, button:focus-visible { outline-color: #152b3e; }
   .months::-webkit-scrollbar { display: none; }
   .month-year { flex: 0 0 auto; gap: .4rem; white-space: nowrap; }
   .month-year + .month-year { padding-left: .65rem; }
-  .month-year__title { flex: none; padding: .24rem .4rem; border-radius: .25rem; background: #e4eaec; font-size: .66rem; white-space: nowrap; }
+  .month-year__title { flex: none; padding: .24rem .4rem; border-radius: .25rem; background: #e4eaec; font-size: .75rem; white-space: nowrap; }
   .month-year__links { flex-wrap: nowrap; gap: .35rem; }
   .month-jump { flex: none; padding: .24rem .48rem; font-size: .76rem; }
   .month-group + .month-group { margin-top: 3rem; }
   .month-title { margin: .25rem 0 1rem; padding: .5rem .8rem; font-size: 1.08rem; line-height: 1.1; }
-  .day-title { margin-bottom: .45rem; color: #54657a; font-size: .72rem; letter-spacing: .075em; text-transform: uppercase; }
+  .day-title { margin-bottom: .45rem; color: #54657a; font-size: .78rem; letter-spacing: .075em; text-transform: uppercase; }
   .day-group .cards { grid-auto-rows: auto; gap: .75rem; }
   .day-group .card,
   .day-group .card--with-image {
@@ -714,7 +714,7 @@ a:focus-visible, button:focus-visible { outline-color: #152b3e; }
   .opportunity-article-header { padding: 1.25rem; }
   .opportunity-article-header > h1 { font-size: clamp(1.5rem, 7vw, 2.45rem); line-height: 1.07; }
   .opportunity-deadline { align-items: flex-start; gap: .8rem; padding: .9rem; }
-  .opportunity-deadline__badge { padding: .4rem .55rem; font-size: .66rem; }
+  .opportunity-deadline__badge { padding: .4rem .55rem; font-size: .72rem; }
   .opportunity-deadline__date { font-size: 1.05rem; }
   .opportunity-section { padding: 1rem; }
   .opportunity-lead { padding: 1rem 1.05rem; }
