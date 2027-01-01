@@ -25,6 +25,7 @@
 .archive-tools{margin-bottom:1.4rem;max-width:35rem}.search-label{display:block;font-size:.91rem;font-weight:730;margin-bottom:.38rem}.search-fields{display:flex;gap:.6rem;align-items:stretch}.search-fields input{min-width:0;flex:1;min-height:2.85rem;padding:.58rem .85rem;border:1px solid #9eb4b0;border-radius:.4rem;background:#fff;font:inherit;color:var(--ink)}.search-fields input:focus-visible{outline:3px solid #ad601f;outline-offset:3px}.search-fields button{border:1px solid #9eb4b0;border-radius:.4rem;background:white;color:var(--teal);padding:.3rem .8rem;cursor:pointer;font-weight:700}.months{display:flex;flex-wrap:wrap;gap:.45rem .85rem;margin:-.35rem 0 1.3rem;padding:.7rem 0;border-block:1px solid var(--line)}.months a{font-size:.87rem;font-weight:680;color:var(--teal);text-underline-offset:.2em}.month-group+ .month-group{margin-top:2.65rem}.month-title{font:400 2.3rem/1.08 var(--serif);margin:.25rem 0 .92rem;scroll-margin:.7rem;color:var(--ink)}.day-group+ .day-group{margin-top:1.72rem}.day-title{font-size:.91rem;letter-spacing:.04em;font-weight:720;color:var(--muted);margin:0 0 .52rem}.day-group .card h5{font-size:clamp(1.5rem,2.25vw,2.05rem)}.post-image{display:block;width:100%;aspect-ratio:16/8;object-fit:cover;background:#e8eef4}.article .post-image{margin-top:1.5rem;border-radius:.85rem;aspect-ratio:auto;max-height:40rem;object-fit:contain}
 </style>
 <link rel="stylesheet" href="../css/insights.css?v=20270101">
+<link rel="stylesheet" href="../css/subscribe.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -60,6 +61,13 @@
    <div class="insights-search" role="search"><label class="visually-hidden" for="post-search">Search insights</label><input id="post-search" type="search" placeholder="Search posts" autocomplete="off"><button type="button" id="clear-search" hidden>Clear</button></div>
   </div>
  </div>
+ <details class="subscribe subscribe--fold" id="subscribe">
+  <summary class="subscribe__bar"><span class="wrap"><span class="subscribe__lead"><strong>Grow a little every day.</strong> Get these posts by email, when you want them.</span><span class="subscribe__open">Subscribe</span></span></summary>
+  <div class="wrap subscribe__inner">
+   <div class="subscribe__copy"><h2>Choose your posts</h2><p>Get a thought to start your day, health information you can use, and open opportunities with their deadlines, at the time you choose.</p></div>
+   <div data-subscribe="new"><noscript><p>Enable JavaScript to subscribe by email.</p></noscript></div>
+  </div>
+ </details>
  <section class="wrap browse" aria-labelledby="browse-title">
   <h2 id="browse-title" class="visually-hidden">Browse the archive</h2>
   <p id="result-count" class="count visually-hidden" role="status" aria-live="polite"></p>
@@ -239,5 +247,6 @@ monthJumps.addEventListener("click",e=>{const button=e.target.closest("button[da
 document.addEventListener("click",e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest("a[data-open]");if(a)state.returnTo=a.dataset.open});
 window.addEventListener("hashchange",()=>route({moveFocus:true}));renderCards();ensureArchiveBackEntry();route();
 </script>
+<script type="module" src="../js/subscribe.js"></script>
 </body>
 </html>
