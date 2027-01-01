@@ -2,6 +2,126 @@
   "schemaVersion": 1,
   "posts": [
     {
+      "id": "2027-01-01-thought",
+      "category": "thought",
+      "title": "Commit the New Year to God",
+      "date": "2027-01-01",
+      "excerpt": "A new year does not require a perfect plan.",
+      "body": [
+        "A new year does not require a perfect plan. It requires a willing heart, steady obedience, and trust in God.",
+        "“Commit thy works unto the LORD, and thy thoughts shall be established.” — Proverbs 16:3 (KJV)."
+      ],
+      "links": []
+    },
+    {
+      "id": "2027-01-01-health",
+      "category": "health",
+      "title": "YOU CAN FEEL PERFECTLY FINE AND STILL HAVE HIGH BLOOD PRESSURE.",
+      "date": "2027-01-01",
+      "excerpt": "Imagine someone who wakes up, goes to work, eats normally and sleeps peacefully.",
+      "body": [
+        "Imagine someone who wakes up, goes to work, eats normally and sleeps peacefully.",
+        "Nothing seems wrong.",
+        "Yet, their blood pressure may be dangerously elevated.",
+        "This is why hypertension is often called a silent condition. Many people have no symptoms until complications develop.",
+        "The only reliable way to know is to check your blood pressure.",
+        "Nigeria's Federal Ministry of Health reiterated the importance of regular screening and consistent treatment in its May 23, 2026 public-health communication.",
+        "WHAT EXACTLY IS HYPERTENSION?",
+        "Blood pressure measures the force of blood against the walls of your arteries.",
+        "A reading consists of two numbers:",
+        "Systolic: pressure when the heart contracts.",
+        "Diastolic: pressure when the heart relaxes.",
+        "According to WHO, hypertension is generally diagnosed when readings on two different days are 140/90 mmHg or higher. One isolated high reading does not necessarily establish the diagnosis.",
+        "WHAT SHOULD YOU DO?",
+        "Get your blood pressure checked regularly, even when you feel healthy.",
+        "Sit quietly for five minutes before measurement.",
+        "Keep your back supported, feet flat and arm supported at heart level.",
+        "Reduce excessive salt consumption.",
+        "Eat more fruits and vegetables.",
+        "Exercise regularly.",
+        "Avoid tobacco and nicotine products.",
+        "Take prescribed blood-pressure medication consistently.",
+        "Do not stop treatment because you feel better.",
+        "WHEN SHOULD YOU WORRY?",
+        "A blood pressure reading around 180/120 mmHg or higher requires urgent assessment.",
+        "If accompanied by any of these symptoms, seek emergency medical care immediately:",
+        "Chest pain.",
+        "Difficulty breathing.",
+        "Severe headache.",
+        "Sudden weakness or numbness.",
+        "Confusion.",
+        "Blurred vision or other sudden visual changes.",
+        "Do not wait at home hoping the pressure will fall.",
+        "High blood pressure can damage the heart, brain, kidneys and eyes.",
+        "It is often silent, but checking it is simple.",
+        "Start 2027 by knowing your numbers."
+      ],
+      "links": [
+        {
+          "label": "Federal Ministry of Health — Hypertension: Early Detection and Management, 23 May 2026",
+          "href": "https://health.gov.ng/hypertension-fg-rolled-out-policy-and-guidelines-for-early-detection-and-management/"
+        },
+        {
+          "label": "WHO — Hypertension Fact Sheet, 25 September 2025",
+          "href": "https://www.who.int/news-room/fact-sheets/detail/hypertension"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-opportunity",
+      "category": "opportunity",
+      "title": "US$5,000 SEED CAPITAL FOR AFRICAN ENTREPRENEURS",
+      "date": "2027-01-01",
+      "excerpt": "The Tony Elumelu Foundation has opened applications for its 2027 Entrepreneurship Programme.",
+      "body": [
+        "The Tony Elumelu Foundation has opened applications for its 2027 Entrepreneurship Programme.",
+        "This is a significant opportunity for young African entrepreneurs with viable business ideas or existing young businesses.",
+        "It is not a scholarship or a conventional employment programme.",
+        "WHAT DOES IT OFFER?",
+        "US$5,000: Non-refundable seed capital for selected entrepreneurs, subject to programme completion and disbursement requirements.",
+        "12-week business training: Structured business management education.",
+        "Mentorship and coaching: Guidance from experienced business mentors.",
+        "Investment readiness: Business-plan development, financial projections and pitching.",
+        "Entrepreneurship network: Access to the TEF alumni community.",
+        "WHO IS ELIGIBLE?",
+        "Africans aged 18 and above.",
+        "Applicants residing in Africa.",
+        "People with a business idea or an existing business no older than five years, according to the current 2027 programme page.",
+        "Applicants intending to establish their business in Africa.",
+        "Applicants who have not previously benefited from TEF programmes.",
+        "A valid government-issued identification document and a high-resolution headshot are required.",
+        "DEADLINE",
+        "1 March 2027, midnight. The application window opened on 1 January 2027.",
+        "APPLICATION COST",
+        "Free application. TEF states that applicants do not pay to apply.",
+        "Be cautious of intermediaries requesting money in exchange for guaranteed selection.",
+        "IMPORTANT LIMITATIONS",
+        "The US$5,000 is not automatically awarded to everyone who applies.",
+        "Selection involves eligibility assessment, due diligence and verification.",
+        "Successful applicants must complete the training and investment-readiness stages before seed-capital disbursement.",
+        "The current 2027 programme page states a maximum business age of five years. Some older FAQ material says three years, so applicants with businesses near that boundary should confirm directly with TEF.",
+        "This is business funding, not personal income or an unrestricted scholarship.",
+        "My takeaway: If you have a business idea that addresses a genuine problem, this is worth exploring. Do not apply merely because funding is available; apply with a clear understanding of your customers, business model and execution plan.",
+        "Share with an African entrepreneur who should know about this."
+      ],
+      "links": [
+        {
+          "label": "Apply through the official TEFConnect application portal",
+          "href": "https://tefconnect.net/"
+        },
+        {
+          "label": "Official 2027 programme details",
+          "href": "https://www.tonyelumelufoundation.org/tef-entrepreneurship-programme"
+        },
+        {
+          "label": "Official TEF frequently asked questions",
+          "href": "https://www.tonyelumelufoundation.org/tef-entrepreneurship-programme/faqs"
+        }
+      ],
+      "deadline": "2027-03-01T23:59:59+01:00",
+      "deadlineLabel": "1 March 2027, midnight"
+    },
+    {
       "id": "2026-12-31-thought",
       "category": "thought",
       "title": "Remember What He Carried You Through",
