@@ -41,6 +41,15 @@ export function readHit(input, { ua = '', country = '', ownHost }) {
   return counts;
 }
 
+export function totals(series, group) {
+  const out = {};
+  for (const day of series) for (const [k, n] of Object.entries(day[group] || {})) out[k] = (out[k] || 0) + n;
+  return out;
+}
+const add = counts => Object.values(counts || {}).reduce((a, b) => a + b, 0);
+/* One day as the dashboard's chart needs it. */
+export const daily = d => ({ day: d.day, visits: add(d.visits), posts: add(d.posts), joined: d.people?.joined || 0, left: d.people?.left || 0, sent: d.mail?.sent || 0, failed: d.mail?.failed || 0 });
+
 export function createStats({ store, now = Date.now, random = Math.random }) {
   const read = key => store.get(key, { type: 'json' });
   async function add(counts) {
@@ -83,5 +92,11 @@ export function createStats({ store, now = Date.now, random = Math.random }) {
     keys.forEach((k, i) => merge((live[k.split('/')[2]] ??= {}), parts[i] || {}));
     return Object.entries({ ...out, ...live }).sort(([a], [b]) => (a < b ? -1 : 1)).map(([day, counts]) => ({ day, ...counts }));
   }
-  return { add, compact, range };
+  /* The first day with any count, or null. */
+  async function began() {
+    const months = (await store.list({ prefix: 'stats/month/' })).blobs.map(b => b.key).sort();
+    if (months.length) return Object.keys((await read(months[0])) || {}).sort()[0] || null;
+    return (await store.list({ prefix: 'stats/day/' })).blobs.map(b => b.key.split('/')[2]).sort()[0] || null;
+  }
+  return { add, compact, range, began };
 }

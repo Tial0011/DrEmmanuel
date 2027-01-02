@@ -10,6 +10,7 @@ import { createContent, FILES } from '../lib/admin/content.mjs';
 import { createHandler } from '../lib/admin/handle.mjs';
 import { createRepo } from '../lib/admin/repo.mjs';
 import { createRoutes } from '../lib/admin/routes.mjs';
+import { createHealth } from '../lib/health.mjs';
 import { createStats, readHit } from '../lib/stats.mjs';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'admin-'));
@@ -139,7 +140,7 @@ test('only named Google accounts get in', () => {
 });
 test('requests from elsewhere, without a sign-in or beyond a role are refused', async () => {
   const owner = { subscribers: async () => [{ email: 'a@b.org' }], remove: async () => ({}), enquiries: async () => [], enquiry: async () => ({}), count: async () => 1, waiting: async () => 2, lastMail: async () => null };
-  const run = createRoutes({ content, service: { owner }, stats: createStats({ store, now: () => clock }), loadPosts: async () => git.posts(), now: () => clock });
+  const run = createRoutes({ content, service: { owner }, stats: createStats({ store, now: () => clock }), health: createHealth({ store, now: () => clock }), loadPosts: async () => git.posts(), now: () => clock });
   let user = me;
   const handle = createHandler({ signedIn: async () => user, run });
   const ask = async (action, { origin = 'https://d.test', type = 'application/json', method = 'POST' } = {}) => { const r = await handle(new Request('https://d.test/admin/api/' + action, { method, headers: { origin, 'content-type': type }, ...(method === 'POST' && { body: '{}' }) })); return [r.status, await r.json()]; };
@@ -190,4 +191,30 @@ test('the front page passes a returning Google sign-in to the dashboard, and sen
   assert.equal(goes('#access_token=a&expires_in=1'), '/admin/#access_token=a&expires_in=1');
   assert.equal(goes('#error=access_denied'), '/admin/#error=access_denied');
   for (const hash of ['', '#subscribe']) assert.equal(goes(hash), 'https://dremmanuelowolabi.com/insights/#subscribe');
+});
+
+test('the overview compares two periods, and keeps the totals the dashboard shows', async () => {
+  const stats = createStats({ store, now: () => clock }), day = (n, extra) => ({ visits: { all: n }, from: { direct: n }, ...extra });
+  await store.setJSON('stats/month/2026-12', { '2026-12-20': day(5), '2026-12-27': day(8, { posts: { '2027-01-01-health': 3, '2027-01-01-thought': 1, gone: 1 }, people: { joined: 2, left: 1 } }) });
+  await stats.add({ visits: { all: 4 }, posts: { '2027-01-01-health': 1 } });
+  const run = createRoutes({ content, service: { owner: { count: async () => 2, waiting: async () => 0, lastMail: async () => null } }, stats, health: createHealth({ store, now: () => clock }), loadPosts: async () => git.posts(), now: () => clock });
+  const o = await run('overview', { days: 7 }, me);
+  assert.deepEqual([o.began, o.from, o.site], ['2026-12-20', '2026-12-27', null]);
+  assert.deepEqual(o.series.map(d => [d.day, d.visits, d.posts, d.joined, d.left]), [['2026-12-27', 8, 5, 2, 1], ['2027-01-02', 4, 1, 0, 0]]);
+  assert.deepEqual(o.previous.map(d => d.visits), [5]); assert.deepEqual(o.sources, { direct: 8 });
+  assert.deepEqual(o.kinds, { health: 4, thought: 1 }); assert.deepEqual(o.top[0], { id: '2027-01-01-health', n: 4, title: 'health of 2027-01-01' });
+  assert.equal((await run('reads', {}, me)).reads['2027-01-01-health'], 4);
+  assert.deepEqual(await run('growth', {}, me), { joined: 2, left: 1 });
+  await assert.rejects(run('growth', {}, { role: 'editor' }), { status: 403 });
+});
+
+test('the site check tries twice before it records an outage, and forgets old days', async () => {
+  let pages = [], t = 0;
+  const h = createHealth({ store, now: () => clock, timer: () => (t += 100), visit: async () => { const p = pages.shift(); if (!p) throw new Error('down'); return p; } });
+  pages = ['<html></html>']; assert.deepEqual(await h.check(), { ok: true, ms: 100 });
+  pages = [null, '<html></html>']; assert.equal((await h.check()).ok, true);
+  pages = [null, null]; assert.equal((await h.check()).ok, false);
+  const s = await h.summary();
+  assert.deepEqual([s.checks, s.ok, s.ms, s.down.length, s.last.ok], [3, 2, 100, 1, false]);
+  clock += 100 * 864e5; await h.tidy(); assert.equal((await h.summary()).checks, 0);
 });

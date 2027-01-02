@@ -195,7 +195,7 @@ export function createService({ store, send, loadPosts, site, api, now = Date.no
   /* For the dashboard. Only its signed-in owner reaches the lists. */
   const records = async prefix => (await Promise.all((await store.list({ prefix })).blobs.map(async ({ key }) => ({ key, data: await store.get(key, { type: 'json' }) })))).filter(r => r.data);
   const owner = {
-    subscribers: async () => (await records('sub/')).map(({ key, data }) => ({ id: key.slice(4), email: data.email, cats: data.cats, summary: describe(data), since: data.since, next: data.slot })).sort((a, b) => b.since - a.since),
+    subscribers: async () => (await records('sub/')).map(({ key, data }) => ({ id: key.slice(4), email: data.email, cats: data.cats, freq: data.freq, summary: describe(data), since: data.since, next: data.slot })).sort((a, b) => b.since - a.since),
     count: async () => (await store.list({ prefix: 'sub/' })).blobs.length,
     async remove(id) {
       const sub = /^[\w-]{32}$/.test(id || '') && (await store.get(`sub/${id}`, { type: 'json' }));
