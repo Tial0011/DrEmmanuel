@@ -1,1 +1,7 @@
-<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Daily posts</title><meta http-equiv="refresh" content="0;url=https://dremmanuelowolabi.com/insights/#subscribe"><a href="https://dremmanuelowolabi.com/insights/#subscribe">Get the daily posts</a>
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Daily posts</title>
+<script>
+  // Google always returns a dashboard sign-in to this page, so pass it on. Everyone else goes to the daily posts.
+  location.replace(/^#(.*&)?(access_token|error|confirmation_token|recovery_token|invite_token)=/.test(location.hash) ? "/admin/" + location.hash : "https://dremmanuelowolabi.com/insights/#subscribe");
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=https://dremmanuelowolabi.com/insights/#subscribe"></noscript>
+<a href="https://dremmanuelowolabi.com/insights/#subscribe">Get the daily posts</a>

@@ -66,7 +66,7 @@ function signIn(message) {
   app.replaceChildren(el("main.sign-in", {},
     el("h1", {}, "Your website, in your hands"),
     el("p", {}, message || "Sign in to manage dremmanuelowolabi.com."),
-    el("button.primary", { onclick: busy(async () => identity.oauthLogin("google")) }, "Continue with Google"),
+    el("button.primary", { onclick: busy(async () => { try { identity.oauthLogin("google"); } catch { /* it always throws while the page is leaving */ } }) }, "Continue with Google"),
     el("p.small", {}, "Only the accounts that Dr. Owolabi has named can enter.")));
 }
 function refused(email) {
@@ -318,8 +318,10 @@ async function enquiries() {
 
 /* ---------- Start ---------- */
 (async () => {
+  const failed = /^#(.*&)?error=/.test(location.hash);
   try { await identity.handleAuthCallback(); } catch { say("Google sign-in didn’t finish. Please try again.", "bad"); }
-  if (/token=/.test(location.hash)) history.replaceState(null, "", location.pathname);
+  if (failed) say("Google sign-in didn’t finish. Only the accounts on the dashboard’s list can enter.", "bad");
+  if (failed || /token=/.test(location.hash)) history.replaceState(null, "", location.pathname);
   const user = await identity.getUser().catch(() => null);
   if (!user) return signIn();
   try { me = await api("me"); } catch (e) {

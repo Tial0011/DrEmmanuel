@@ -184,3 +184,10 @@ test('the counter has an address of its own, which /api/:action would otherwise 
   assert.ok(!/^\/api\/[^/]+$/.test(counter));
   assert.ok(fs.readFileSync(new URL('../../js/count.js', import.meta.url), 'utf8').includes(`netlify.app${counter}"`));
 });
+test('the front page passes a returning Google sign-in to the dashboard, and sends everyone else to the posts', () => {
+  const script = fs.readFileSync(new URL('../public/index.html', import.meta.url), 'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
+  const goes = hash => { let to; new Function('location', script)({ hash, replace: url => { to = url; } }); return to; };
+  assert.equal(goes('#access_token=a&expires_in=1'), '/admin/#access_token=a&expires_in=1');
+  assert.equal(goes('#error=access_denied'), '/admin/#error=access_denied');
+  for (const hash of ['', '#subscribe']) assert.equal(goes(hash), 'https://dremmanuelowolabi.com/insights/#subscribe');
+});
