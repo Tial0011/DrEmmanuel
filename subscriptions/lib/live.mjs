@@ -1,6 +1,7 @@
 /* Connects the service to Netlify Blobs, Resend and the live posts. */
 import { getStore } from '@netlify/blobs';
 import { createService } from './service.mjs';
+import { createStats } from './stats.mjs';
 
 const env = name => process.env[name];
 export const site = () => env('SITE_URL') || 'https://dremmanuelowolabi.com';
@@ -17,7 +18,7 @@ async function send({ to, ...message }, key) {
   throw Object.assign(new Error(`Resend: ${error.message || res.status}`), { code: error.name || 'mail_error', status: res.status, mail: true });
 }
 
-const read = async path => {
+export const read = async path => {
   const res = await fetch(site() + path, { cache: 'no-store', signal: AbortSignal.timeout(20_000) });
   if (!res.ok) throw new Error(`Could not read ${path}: ${res.status}`);
   return res.text();
@@ -33,4 +34,8 @@ export async function loadPosts() {
 }
 
 export const isOpen = () => Boolean(env('RESEND_API_KEY'));
-export const service = () => createService({ store: getStore({ name: 'subscriptions', consistency: 'strong' }), send, loadPosts, site: site(), api: env('URL'), enquiryTo: env('ENQUIRY_TO') || 'abiodunowolabi2000@gmail.com' });
+export const openStore = name => getStore({ name, consistency: 'strong' });
+export const stats = () => createStats({ store: openStore('stats') });
+/* A count that fails must never stop an email or a sign-up. */
+const count = counts => stats().add(counts).catch(e => console.warn('not counted', e.message));
+export const service = () => createService({ store: openStore('subscriptions'), send, loadPosts, count, site: site(), api: env('URL'), enquiryTo: env('ENQUIRY_TO') || 'abiodunowolabi2000@gmail.com' });

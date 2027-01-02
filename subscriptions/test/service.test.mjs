@@ -135,7 +135,7 @@ test('sign-up cannot be used to flood an inbox', async () => {
 });
 
 const ask = { kind: 'speaking', name: 'Ada\nBcc: x', email: 'Ada@Example.org', format: 'Talk or keynote', topic: 'Other', message: 'Hello <b>\nThere', consent: 'on' };
-test('an enquiry goes to the owner, with replies to the sender, and is not stored', async () => {
+test('an enquiry goes to the owner, with replies to the sender, and waits in the dashboard for a year', async () => {
   assert.deepEqual(await s.enquiry(ask), { ok: true });
   const m = mail[0];
   assert.equal(m.to, 'owner@example.org'); assert.equal(m.reply_to, 'ada@example.org');
@@ -145,6 +145,22 @@ test('an enquiry goes to the owner, with replies to the sender, and is not store
   assert.ok(!key.includes('ada')); assert.equal(await store.get(key), '');
   clock += 24 * 3600e3; await s.tidy();
   assert.equal((await store.list({ prefix: 'enquiry/' })).blobs.length, 0);
+  const [kept] = await s.owner.enquiries();
+  assert.equal(kept.message, 'Hello <b>\nThere'); assert.equal(await s.owner.waiting(), 1);
+  await s.owner.enquiry(kept.key, 'done'); assert.equal(await s.owner.waiting(), 0);
+  await assert.rejects(s.owner.enquiry('config/secret', 'delete'), e => e.status === 404);
+  clock += 366 * 24 * 3600e3; await s.tidy();
+  assert.equal((await s.owner.enquiries()).length, 0);
+});
+test('the owner can list and remove subscribers, and sees how emails went', async () => {
+  await join({ email: 'a@example.org' }); await join({ email: 'b@example.org' });
+  refuse = m => Object.assign(new Error(), m.to.startsWith('a@') ? { code: 'validation_error', status: 422 } : { code: 'invalid_idempotent_request', status: 409 });
+  await run('2027-01-02T07:00');
+  assert.deepEqual([(await s.owner.lastMail()).sent, (await s.owner.lastMail()).failed], [1, 1]);
+  const [one] = await s.owner.subscribers();
+  await s.owner.remove(one.id);
+  assert.equal(await s.owner.count(), 1); assert.equal((await store.list({ prefix: 'due/' })).blobs.length, 1);
+  await assert.rejects(s.owner.remove('../config/secret'), e => e.status === 404);
 });
 test('bad, automated and excessive enquiries are not passed on', async () => {
   for (const bad of [{ kind: 'x' }, { kind: 'toString' }, { name: ' ' }, { email: 'no' }, { consent: undefined }, { message: 'x'.repeat(4001) }, { kind: 'contact' }]) await assert.rejects(s.enquiry({ ...ask, ...bad }), e => e.status === 400);

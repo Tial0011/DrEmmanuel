@@ -103,6 +103,13 @@ try{
  fs.writeFileSync(preview,'last-good-preview');
  assert.throws(()=>execFileSync(process.execPath,[path.join(path.dirname(fileURLToPath(import.meta.url)),'build.mjs'),'--merge',canonical,canonical,invalid],{stdio:'ignore'}));
  assert.throws(()=>execFileSync(process.execPath,[path.join(path.dirname(fileURLToPath(import.meta.url)),'build.mjs'),invalid,path.dirname(preview)],{stdio:'ignore'}));
+ /* The morning run must not undo what was edited or removed in the dashboard. */
+ const marks=path.join(temp,'dashboard.json'),edition=path.join(temp,'edition.json'),merged=path.join(temp,'merged.json');
+ fs.writeFileSync(marks,JSON.stringify({edited:[thought.id],removed:[health.id]}));
+ fs.writeFileSync(edition,JSON.stringify(wrap([corrected,health,opportunity])));
+ execFileSync(process.execPath,[path.join(path.dirname(fileURLToPath(import.meta.url)),'build.mjs'),'--merge',merged,canonical,edition],{stdio:'ignore',env:{...process.env,DASHBOARD_MARKS:marks}});
+ assert.deepEqual(JSON.parse(fs.readFileSync(merged,'utf8')).posts.map(p=>p.id),[thought.id,opportunity.id]);
+ assert.equal(JSON.parse(fs.readFileSync(merged,'utf8')).posts[0].body[0],thought.body[0]);
  assert.deepEqual(JSON.parse(fs.readFileSync(canonical,'utf8')),wrap([thought]));
  assert.equal(fs.readFileSync(preview,'utf8'),'last-good-preview');
 }finally{
