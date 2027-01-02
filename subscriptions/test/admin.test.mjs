@@ -179,3 +179,8 @@ test('totals add up, and old days fold into months without double counting', asy
 test('the copy of the site’s rules is current', () => {
   assert.equal(fs.readFileSync(new URL('../lib/admin/feed-rules.mjs', import.meta.url), 'utf8'), fs.readFileSync(new URL('../../scripts/insights/build.mjs', import.meta.url), 'utf8'), 'Copy scripts/insights/build.mjs to subscriptions/lib/admin/feed-rules.mjs');
 });
+test('the counter has an address of its own, which /api/:action would otherwise catch', async () => {
+  const counter = fs.readFileSync(new URL('../netlify/functions/seen.mjs', import.meta.url), 'utf8').match(/path: '([^']+)'/)[1];
+  assert.ok(!/^\/api\/[^/]+$/.test(counter));
+  assert.ok(fs.readFileSync(new URL('../../js/count.js', import.meta.url), 'utf8').includes(`netlify.app${counter}"`));
+});

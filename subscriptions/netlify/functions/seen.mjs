@@ -13,4 +13,4 @@ export default async (req, context) => {
   return done;
 };
 
-export const config = { path: '/api/seen', rateLimit: { windowLimit: 60, windowSize: 60, aggregateBy: ['ip', 'domain'] } };
+export const config = { path: '/seen', rateLimit: { windowLimit: 60, windowSize: 60, aggregateBy: ['ip', 'domain'] } };

@@ -2,7 +2,7 @@
    the visitor is: only the page, the post, and the name of the site the visitor came from. */
 (() => {
   if (location.hostname.replace(/^www\./, "") !== "dremmanuelowolabi.com" || navigator.webdriver || navigator.globalPrivacyControl) return;
-  const send = data => { try { navigator.sendBeacon("https://emmanuel-daily-posts.netlify.app/api/seen", JSON.stringify({ path: location.pathname, ...data })); } catch { /* counting never matters to the reader */ } };
+  const send = data => { try { navigator.sendBeacon("https://emmanuel-daily-posts.netlify.app/seen", JSON.stringify({ path: location.pathname, ...data })); } catch { /* counting never matters to the reader */ } };
   const seen = new Set();
   const openPost = () => {
     const id = (location.hash.match(/^#post\/([\w-]+)$/) || [])[1];
