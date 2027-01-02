@@ -202,7 +202,9 @@ body #browse-title { font-weight: 600; letter-spacing: -.02em; }
 .not-found .btn--outline { color: var(--navy); border-color: #9aa6b2; }
 
 /* Logo drawn as text, so it stays sharp on every screen and matches the footer */
-.brand-mark__logo { display: grid; flex: 0 0 44px; width: 44px; height: 40px; place-items: center; padding-left: .08em; border: 1px solid rgba(190, 218, 232, .34); color: var(--yellow); font: 800 12px/1 var(--font-body); letter-spacing: .08em; }
+.brand-mark__logo { flex: 0 0 44px; width: 44px; height: 44px; border: 1px solid rgba(190, 218, 232, .5); border-radius: 50%; object-fit: cover; }
+/* The name stays beside the photo on phones. */
+@media (max-width: 760px) { .brand-mark { min-width: 0; gap: 12px; } .brand-mark div { display: block; min-width: 0; } .brand-mark small { display: none; } .brand-mark strong { font-size: clamp(13.5px, 4.4vw, 18px); white-space: nowrap; } }
 
 /* Newest posts and email sign-up, straight after the introduction */
 .hero { padding-bottom: clamp(44px, 6vh, 68px); }
