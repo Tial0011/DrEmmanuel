@@ -2,6 +2,80 @@
   "schemaVersion": 1,
   "posts": [
     {
+      "id": "2027-01-02-thought",
+      "category": "thought",
+      "title": "Commit Your Plans to God",
+      "date": "2027-01-02",
+      "excerpt": "Commit your plans to God today, and let faithful action follow your prayers.",
+      "body": [
+        "Commit your plans to God today, and let faithful action follow your prayers.",
+        "“Commit thy works unto the LORD, and thy thoughts shall be established.” — Proverbs 16:3 (KJV)."
+      ],
+      "links": []
+    },
+    {
+      "id": "2027-01-02-health",
+      "category": "health",
+      "title": "A DOG BITE THAT LOOKS SMALL CAN CARRY A DEADLY RISK.",
+      "date": "2027-01-02",
+      "excerpt": "Many Nigerians believe a dog that looks healthy cannot transmit rabies.",
+      "body": [
+        "Many Nigerians believe a dog that looks healthy cannot transmit rabies. That assumption can be dangerous.",
+        "Rabies can be transmitted through the saliva of an infected animal, usually through bites or scratches. Once symptoms develop, the disease is almost always fatal, but prompt treatment after exposure can prevent it.",
+        "If a dog, cat or other mammal bites or scratches you:",
+        "Immediately wash and flush the wound with soap and running water for at least 15 minutes.",
+        "Visit a health facility urgently for assessment and rabies vaccination.",
+        "Receive rabies immunoglobulin when indicated.",
+        "Do not apply pepper, herbs or other irritants.",
+        "Do not wait to see whether the animal develops symptoms.",
+        "⚠️ WARNING SIGNS",
+        "Fever, pain or tingling around the wound, difficulty swallowing, agitation and unusual behaviour can indicate disease progression. Never wait for these symptoms before seeking treatment."
+      ],
+      "links": [
+        {
+          "label": "WHO Nigeria — Rabies prevention and response, 7 October 2026",
+          "href": "https://afro.who.int/countries/nigeria/news/nigeria-steps-action-prevent-rabies-deaths-through-one-health-approach"
+        },
+        {
+          "label": "WHO — Rabies fact sheet",
+          "href": "https://www.who.int/news-room/fact-sheets/detail/rabies"
+        },
+        {
+          "label": "NCDC — Nigeria One Health training and rabies guidance",
+          "href": "https://ncdc.gov.ng/themes/common/docs/protocols/328_1702538423.pdf"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-02-opportunity",
+      "category": "opportunity",
+      "title": "NIGERIA 2.0 TALENT FUND 2027: SKILLS, JOBS AND BUSINESS DEVELOPMENT FOR 10,000 YOUNG NIGERIANS",
+      "date": "2027-01-02",
+      "excerpt": "The Nigeria 2.0 Talent Fund has opened its January 2027 application window.",
+      "body": [
+        "The Nigeria 2.0 Talent Fund has opened its January 2027 application window.",
+        "It targets Nigerians aged 18–35, including students, NYSC members, graduates, artisans, creators and early-stage entrepreneurs across all 36 states and the FCT.",
+        "Three pathways are available: Skills, Jobs and Capital. Benefits include training, mentorship, business-registration support and opportunities for job and business-development matching.",
+        "Applicants must have a skill, idea or early-stage business and commit five hours weekly for 12 weeks. Prepare a one-minute video link; Jobs-track applicants also need a CV in PDF format, maximum 2 MB.",
+        "Applications opened 1 January and close 31 January 2027. There is no application fee, and guided training is free for selected beneficiaries.",
+        "The 10,000-person target is not a guarantee of employment or cash grants.",
+        "HOW TO APPLY",
+        "The application form is embedded in the official portal."
+      ],
+      "links": [
+        {
+          "label": "Official application portal — Nigeria 2.0 Talent Fund",
+          "href": "https://www.nlbs.com.ng/talentnigeria20/"
+        },
+        {
+          "label": "Official eligibility criteria",
+          "href": "https://www.nlbs.com.ng/eligibility/"
+        }
+      ],
+      "deadline": "2027-01-31T23:59:00+01:00",
+      "deadlineLabel": "31 January 2027, 11:59 PM"
+    },
+    {
       "id": "2027-01-01-thought",
       "category": "thought",
       "title": "Commit the New Year to God",
