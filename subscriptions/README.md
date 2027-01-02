@@ -12,7 +12,7 @@ site, or `update/insights/posts.json` if that fails.
 | Part | What it does |
 |---|---|
 | `netlify/functions/api.mjs` | Subscribe, confirm, change choices, unsubscribe, and pass on homepage enquiries |
-| `netlify/functions/tick.mjs` | Every half hour, starts a delivery if anyone is due |
+| `netlify/functions/tick.mjs` | Every half hour, checks that the website answers and starts a delivery if anyone is due |
 | `netlify/functions/deliver.mjs` | Sends the emails that are due, through Resend |
 | `lib/` | The schedule, the choice of posts, the emails and the storage (Netlify Blobs) |
 
@@ -44,6 +44,7 @@ site, or `update/insights/posts.json` if that fails.
 | `netlify/functions/admin.mjs` | Checks the sign-in on every request, then runs the action in `lib/admin/routes.mjs` |
 | `netlify/functions/identity.mjs` | Refuses accounts that are not on the list. Sign-in is Netlify Identity with Google. |
 | `netlify/functions/seen.mjs`, `lib/stats.mjs` | Count views sent by `js/count.js` on the site. Only daily totals are kept. |
+| `lib/health.mjs` | The half-hourly check of the website. Kept for 90 days. |
 | `lib/admin/content.mjs` | Changes wait in private storage. Publish puts them all in one commit on the newest `main`. |
 
 - Publishing changes only `update/insights/posts.json`, `update/testimonials.json` and `update/insights/dashboard.json`.
