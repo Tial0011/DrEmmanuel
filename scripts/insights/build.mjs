@@ -11,6 +11,7 @@ const categories=new Set(['thought','health','opportunity']);
 const imagePattern=/^assets\/(?:[a-z0-9_-]+\/)*[a-z0-9_.-]+\.(?:jpg|jpeg|png|webp|avif)$/i;
 const bannedHost=/(^|\.)(?:chatgpt\.com|chat\.openai\.com|oaiusercontent\.com|oaistatic\.com|localhost|local|internal|library\.openai\.com)$/i;
 const defaultFeed=path.resolve(here,'../../update/insights/posts.json');
+const defaultMarks=process.env.DASHBOARD_MARKS||path.resolve(here,'../../update/insights/dashboard.json');
 const defaultOutput=path.resolve(here,'../../insights');
 const failure=(where,reason)=>{throw new Error(where+': '+reason)};
 const ensure=(cond,where,reason)=>{if(!cond)failure(where,reason)};
@@ -177,7 +178,16 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
   else if(first==='--merge'){
    const [out,...sources]=rest;
    ensure(out&&sources.length>=1,'merge','usage: node build.mjs --merge output.json input.json [input.json ...]');
-   const clean=mergeFeeds(sources.map(file=>load(path.resolve(file))));
+   const feeds=sources.map(file=>load(path.resolve(file)));
+   /* Posts that Emmanuel edited, hid or deleted in the dashboard stay as they left them. */
+   const marks=fs.existsSync(defaultMarks)?load(defaultMarks):{};
+   const kept=new Set([...(marks.removed||[]),...(marks.edited||[])]);
+   for(const feed of feeds.slice(1))if(Array.isArray(feed.posts)){
+    const skipped=feed.posts.filter(p=>kept.has(p.id)).map(p=>p.id);
+    if(skipped.length)console.log('Left as set in the dashboard: '+skipped.join(', '));
+    feed.posts=feed.posts.filter(p=>!kept.has(p.id));
+   }
+   const clean=mergeFeeds(feeds);
    const output=path.resolve(out),pending=output+'.pending-'+process.pid;
    fs.mkdirSync(path.dirname(output),{recursive:true}); fs.writeFileSync(pending,JSON.stringify(clean,null,2)+'\n','utf8');fs.renameSync(pending,output);
    console.log('Merged '+clean.posts.length+' distinct editorial posts.');

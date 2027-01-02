@@ -1,0 +1,6 @@
+# Builds the Insights page and the homepage from the posts each time the site is published, so a change
+# to update/insights/posts.json or update/testimonials.json is enough. If the checks fail, the site stays as it was.
+# The email service and dashboard in /subscriptions are a separate Netlify project with their own file.
+[build]
+  publish = "."
+  command = "node scripts/insights/build.mjs"
