@@ -6,6 +6,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "build": "esbuild @netlify/identity --bundle --format=esm --platform=browser --minify --outfile=public/admin/identity.js",
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
